@@ -64,6 +64,45 @@ const data = await $fetch.client(url)</code></pre>
       </div>
     </div>
 
+    <!-- Cache Info -->
+    <div class="cache-info">
+      <div class="info-header">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <span>缓存机制</span>
+      </div>
+      <div class="cache-content">
+        <div class="cache-item">
+          <strong>无自动缓存：</strong>
+          <span>$fetch 本身不提供缓存，每次调用都会发起 HTTP 请求</span>
+        </div>
+        <div class="cache-item">
+          <strong>setup 中可能共享：</strong>
+          <span
+            >在 setup 中使用 $fetch 时，如果之前 useFetch 用过相同
+            URL，可能共享缓存</span
+          >
+        </div>
+        <div class="cache-item">
+          <strong>事件处理中独立：</strong>
+          <span>在事件处理函数中调用 $fetch，每次都是新的请求，不共享缓存</span>
+        </div>
+        <div class="cache-tip">
+          💡 提示：如果需要缓存功能，建议使用 useFetch 或
+          useAsyncData；如果需要每次都获取最新数据，使用 $fetch
+        </div>
+      </div>
+    </div>
+
     <!-- Data Display -->
     <div v-if="pending" class="loading-state">
       <div class="spinner"></div>
@@ -384,6 +423,59 @@ const getTypeName = (type: string) => {
   color: #e2e8f0;
   font-family: "Monaco", "Menlo", monospace;
   font-size: 0.8rem;
+}
+
+/* Cache Info */
+.cache-info {
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+  border: 1px solid #e9d5ff;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #7c3aed;
+  margin-bottom: 1rem;
+}
+
+.info-header svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cache-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cache-item {
+  display: flex;
+  gap: 0.5rem;
+  color: #5b21b6;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.cache-item strong {
+  flex-shrink: 0;
+  color: #7c3aed;
+}
+
+.cache-tip {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 0.5rem;
+  color: #5b21b6;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 /* Loading State */

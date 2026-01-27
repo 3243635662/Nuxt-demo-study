@@ -170,7 +170,12 @@ const users: Record<number, User> = {
     email: "zhangsan@example.com",
     joinDate: "2024-01-15",
   },
-  2: { id: 2, name: "李四", email: "lisi@example.com", joinDate: "2024-02-20" },
+  2: {
+    id: 2,
+    name: "李四",
+    email: "lisi@example.com",
+    joinDate: "2024-02-20",
+  },
   3: {
     id: 3,
     name: "王五",

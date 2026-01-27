@@ -1,8 +1,6 @@
 <template>
+  <NuxtLoadingIndicator />
   <div>
-    <!-- <NuxtRouteAnnouncer />
-    <NuxtWelcome /> -->
-    <!-- <Hello /> -->
-     <NuxtPage />
+    <NuxtPage />
   </div>
 </template>

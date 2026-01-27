@@ -27,7 +27,7 @@
             <span class="dot yellow"></span>
             <span class="dot green"></span>
           </div>
-          <pre><code><span class="keyword">const</span> { data } = <span class="function">await useAsyncData</span>(<span class="string">'news'</span>, () => 
+          <pre><code><span class="keyword">const</span> { data } = <span class="function">await useAsyncData</span>(<span class="string">'news'</span>, () =>
   <span class="function">$fetch</span>(<span class="string">'/api/news'</span>)
 )</code></pre>
         </div>
@@ -199,6 +199,123 @@
             >
               {{ user.isLogin ? "已登录" : "未登录" }}
             </span>
+          </div>
+        </div>
+
+        <!-- 静态资源存放 -->
+        <div class="feature-card">
+          <div class="card-icon orange">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"
+              />
+            </svg>
+          </div>
+          <h3>静态资源管理</h3>
+          <p>学习 Nuxt 3 中 public 和 assets 文件夹的区别与使用场景</p>
+          <div class="card-links">
+            <NuxtLink to="/assets-guide" class="card-link">
+              查看详情
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </NuxtLink>
+          </div>
+        </div>
+
+        <!-- SEO 优化 -->
+        <div class="feature-card">
+          <div class="card-icon teal">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"
+              />
+            </svg>
+          </div>
+          <h3>SEO 优化</h3>
+          <p>
+            学习 Nuxt 3 中的 SEO 配置，包括 useHead、useSeoMeta 和 Meta
+            组件的使用
+          </p>
+          <div class="card-links">
+            <NuxtLink to="/seo-guide" class="card-link">
+              查看详情
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </NuxtLink>
+          </div>
+        </div>
+
+        <!-- Server定义接口 -->
+        <div class="feature-card">
+          <div class="card-icon indigo">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-16.5 0v1.5m16.5-1.5v1.5"
+              />
+            </svg>
+          </div>
+          <h3>Server 定义接口</h3>
+          <p>
+            学习如何在 Nuxt 3 中使用 server 目录定义 API
+            接口，支持路由、参数和请求处理
+          </p>
+          <div class="card-links">
+            <NuxtLink to="/server-demo" class="card-link">
+              查看详情
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </NuxtLink>
           </div>
         </div>
       </div>
@@ -438,6 +555,21 @@ const user = useCurrentUser();
 .card-icon.purple {
   background: #f5f3ff;
   color: #8b5cf6;
+}
+
+.card-icon.orange {
+  background: #fff7ed;
+  color: #f97316;
+}
+
+.card-icon.teal {
+  background: #f0fdfa;
+  color: #14b8a6;
+}
+
+.card-icon.indigo {
+  background: #eef2ff;
+  color: #6366f1;
 }
 
 .feature-card h3 {

@@ -1,4 +1,8 @@
 <template>
+  <!-- <Head>
+    <Title>登录 - Nuxt3_demo1</Title>
+    <Meta name="description" content="这是一个Nuxt3_demo1登录页面" />
+  </Head> -->
   <div class="login-page">
     <!-- Header -->
     <header class="page-header">
@@ -153,9 +157,24 @@
 </template>
 
 <script setup lang="ts">
+// 设置head
+// useHead({
+//   title: "登录 - Nuxt3_demo1",
+//   meta: [{ name: "description", content: "这是一个Nuxt3_demo1登录页面" }],
+// });
+// 或者也可以使用useSeoMeta
+const isLogin = ref(false);
+
+// useSeoMeta({
+//   description: "这是一个Nuxt3_demo1登录页面",
+//   title: () => (isLogin.value ? "已登录 - Nuxt3_demo1" : "登录 - Nuxt3_demo1"),
+// });
+// 上方使用这些组合式函数比在nuxt.config.ts中设置head要灵活得多，因为可以在不同的页面中设置不同的head,以及可以使用响应式变量
+// 为了使用方便，都可以使用Head  Title  Meta Style 等内置的组件
+// 例如：第二行代码
+
 const currentUser = useCurrentUser();
 const router = useRouter();
-
 const form = ref({
   username: "",
   password: "",
@@ -177,6 +196,13 @@ const handleLogin = async () => {
   currentUser.value.username = form.value.username;
   currentUser.value.password = form.value.password;
   currentUser.value.isLogin = true;
+
+  // 设置 cookie，供 server middleware 使用
+  const cookie = useCookie('isLogin', { maxAge: 60 * 60 * 24 * 7 })
+  cookie.value = 'true'
+
+  const userNameCookie = useCookie('userName', { maxAge: 60 * 60 * 24 * 7 })
+  userNameCookie.value = form.value.username
 
   alert(`登录成功！欢迎 ${form.value.username}`);
   router.push("/");
@@ -242,7 +268,8 @@ const handleLogin = async () => {
   border: 1px solid #e2e8f0;
   border-radius: 1rem;
   padding: 2.5rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
     0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 

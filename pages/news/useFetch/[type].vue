@@ -58,6 +58,41 @@
       </div>
     </div>
 
+    <!-- Cache Info -->
+    <div class="cache-info">
+      <div class="info-header">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <span>缓存机制</span>
+      </div>
+      <div class="cache-content">
+        <div class="cache-item">
+          <strong>适用场景：</strong>
+          <span>单个页面内需要重复使用相同数据</span>
+        </div>
+        <div class="cache-item">
+          <strong>缓存特点：</strong>
+          <span>页面切换时缓存会被清除，再次进入会重新请求</span>
+        </div>
+        <div class="cache-item">
+          <strong>刷新数据：</strong>
+          <span>调用 refresh() 会重新请求并更新缓存</span>
+        </div>
+        <div class="cache-tip">
+          💡 提示：如果需要在跨页面切换时保持缓存，请使用 useAsyncData
+        </div>
+      </div>
+    </div>
+
     <!-- Data Display -->
     <div v-if="pending" class="loading-state">
       <div class="spinner"></div>
@@ -214,7 +249,14 @@ const {
   query: {
     type: route.params.type,
   },
-  watch: [() => route.params.type],
+  server: true,
+  lazy: true,
+  transform: (data) => {
+    const cacheKey = `news-${route.params.type}`;
+    const nuxtData = useNuxtData(cacheKey);
+    nuxtData.data.value = data;
+    return data;
+  },
 });
 
 const refreshing = ref(false);
@@ -379,6 +421,59 @@ const getTypeName = (type: string) => {
   color: #e2e8f0;
   font-family: "Monaco", "Menlo", monospace;
   font-size: 0.8rem;
+}
+
+/* Cache Info */
+.cache-info {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #1e40af;
+  margin-bottom: 1rem;
+}
+
+.info-header svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cache-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cache-item {
+  display: flex;
+  gap: 0.5rem;
+  color: #1e3a8a;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.cache-item strong {
+  flex-shrink: 0;
+  color: #1e40af;
+}
+
+.cache-tip {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 0.5rem;
+  color: #1e40af;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 /* Loading State */

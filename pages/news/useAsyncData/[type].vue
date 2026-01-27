@@ -67,33 +67,50 @@
 
     <!-- Cache Status -->
     <div class="cache-status" v-if="data">
-      <div
-        class="status-indicator"
-        :class="{ cached: isCached, fresh: !isCached }"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 20 20"
-          fill="currentColor"
+      <div class="status-header">
+        <div
+          class="status-indicator"
+          :class="{ cached: isCached, fresh: !isCached }"
         >
-          <path
-            v-if="isCached"
-            fill-rule="evenodd"
-            d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z"
-            clip-rule="evenodd"
-          />
-          <path
-            v-else
-            fill-rule="evenodd"
-            d="M10 2a6 6 0 00-6 6c0 1.887-.454 3.665-1.257 5.234a.75.75 0 00.515 1.076 32.91 32.91 0 003.256.508 3.5 3.5 0 006.972 0 32.903 32.903 0 003.256-.508.75.75 0 00.515-1.076A11.448 11.448 0 0116 8a6 6 0 00-6-6z"
-            clip-rule="evenodd"
-          />
-        </svg>
-        <span>{{ isCached ? "使用缓存" : "新获取数据" }}</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+          >
+            <path
+              v-if="isCached"
+              fill-rule="evenodd"
+              d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.491 4.491 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z"
+              clip-rule="evenodd"
+            />
+            <path
+              v-else
+              fill-rule="evenodd"
+              d="M10 2a6 6 0 00-6 6c0 1.887-.454 3.665-1.257 5.234a.75.75 0 00.515 1.076 32.91 32.91 0 003.256.508 3.5 3.5 0 006.972 0 32.903 32.903 0 003.256-.508.75.75 0 00.515-1.076A11.448 11.448 0 0116 8a6 6 0 00-6-6z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span>{{ isCached ? "使用缓存" : "新获取数据" }}</span>
+        </div>
+        <span class="last-time" v-if="lastFetchTime"
+          >最后更新: {{ lastFetchTime }}</span
+        >
       </div>
-      <span class="last-time" v-if="lastFetchTime"
-        >最后更新: {{ lastFetchTime }}</span
-      >
+      <div class="cache-details">
+        <div class="cache-detail-item">
+          <span class="detail-label">缓存 Key:</span>
+          <code class="detail-value">news-{{ route.params.type }}</code>
+        </div>
+        <div class="cache-detail-item">
+          <span class="detail-label">适用场景:</span>
+          <span class="detail-value">跨页面切换时保持缓存</span>
+        </div>
+        <div class="cache-detail-item">
+          <span class="detail-label">缓存特点:</span>
+          <span class="detail-value">页面切换时缓存保留，再次进入直接使用</span>
+        </div>
+        <div class="cache-tip">💡 提示：适合需要在多个页面间共享数据的场景</div>
+      </div>
     </div>
 
     <!-- Data Display -->
@@ -427,13 +444,20 @@ const getTypeName = (type: string) => {
 /* Cache Status */
 .cache-status {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 1rem;
-  padding: 1rem 1.5rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1px solid #a7f3d0;
   border-radius: 0.75rem;
   margin-bottom: 2rem;
+}
+
+.status-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
 }
 
 .status-indicator {
@@ -450,16 +474,56 @@ const getTypeName = (type: string) => {
 }
 
 .status-indicator.cached {
-  color: #10b981;
+  color: #059669;
 }
 
 .status-indicator.fresh {
-  color: #3b82f6;
+  color: #0284c7;
 }
 
 .last-time {
-  color: #64748b;
+  color: #065f46;
   font-size: 0.875rem;
+}
+
+.cache-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.cache-detail-item {
+  display: flex;
+  gap: 0.5rem;
+  color: #065f46;
+  font-size: 0.875rem;
+  align-items: center;
+}
+
+.detail-label {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.detail-value {
+  background: rgba(255, 255, 255, 0.6);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-family: "Monaco", "Menlo", monospace;
+  font-size: 0.8rem;
+  color: #065f46;
+}
+
+.cache-tip {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 0.5rem;
+  color: #065f46;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 /* Loading State */
@@ -677,7 +741,6 @@ const getTypeName = (type: string) => {
 
   .cache-status {
     flex-direction: column;
-    text-align: center;
   }
 }
 </style>
