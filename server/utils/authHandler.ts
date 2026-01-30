@@ -7,6 +7,36 @@ import { getCookie, createError } from 'h3'
  * @returns 包装后的处理器，自动处理认证逻辑
  */
 export const defineAuthResponseHandler = (handler: EventHandler) => {
+  // ? 使用unstorage(key-value)获取用户信息
+
+  // return defineEventHandler(async (event) => {
+
+  //   // 从unstorage(key-value)获取用户信息
+  //   const currentUser = await useStorage().getItem('currentUser')
+  //   if (!currentUser) {
+  //     // 未登录，返回 401 错误
+  //     throw createError({
+  //       statusCode: 401,
+  //       message: 'Unauthorized - 请先登录',
+  //       statusMessage: '未授权访问'
+  //     })
+  //   } else {
+  //     // 已登录，将用户信息添加到 event.context
+  //     event.context.user = currentUser
+  //     // 执行原始处理器
+  //     const response = await handler(event)
+  //     return {
+  //       ...response,
+  //       _meta: {
+  //         timestamp: new Date().toISOString(),
+  //         user: currentUser
+  //       }
+  //     }
+  //   }
+  // })
+
+  // ? 使用cookie简单模拟
+
   return defineEventHandler(async (event) => {
     // 1. 从 cookie 读取登录状态
     const isLogin = getCookie(event, 'isLogin') === 'true'
@@ -43,6 +73,8 @@ export const defineAuthResponseHandler = (handler: EventHandler) => {
       }
     }
   })
+
+
 }
 
 /**
@@ -50,8 +82,8 @@ export const defineAuthResponseHandler = (handler: EventHandler) => {
  * 如果已登录，会在响应中包含用户信息
  */
 export const defineOptionalAuthHandler = (handler: EventHandler) => {
+  // ?从 cookie 读取登录状态
   return defineEventHandler(async (event) => {
-    // 从 cookie 读取登录状态
     const isLogin = getCookie(event, 'isLogin') === 'true'
     const userName = getCookie(event, 'userName') || ''
 
@@ -77,13 +109,33 @@ export const defineOptionalAuthHandler = (handler: EventHandler) => {
       }
     }
 
-    // 未登录，只添加时间戳
+    // 未登录，返回原始响应
     return {
       ...response,
       _meta: {
         timestamp: new Date().toISOString(),
+        user: undefined,
         authenticated: false
       }
     }
   })
+
+  //  使用unstorage(key-value)获取用户信息
+  // return defineEventHandler(async (event) => {
+  //   // 从unstorage(key-value)获取用户信息
+  //   const currentUser = await useStorage().getItem('currentUser')
+  //   if (currentUser) {
+  //     // 已登录，将用户信息添加到 event.context
+  //     event.context.user = currentUser
+  //   }
+  //   // 执行原始处理器
+  //   const response = await handler(event)
+  //   return {
+  //     ...response,
+  //     _meta: {
+  //       timestamp: new Date().toISOString(),
+  //       user: currentUser || undefined
+  //     }
+  //   }
+  // })
 }

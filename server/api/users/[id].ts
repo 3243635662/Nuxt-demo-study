@@ -1,4 +1,4 @@
-import { defineAuthResponseHandler } from '~/server/utils/authHandler'
+
 
 // 需要认证的用户 API
 export default defineAuthResponseHandler(async (event) => {

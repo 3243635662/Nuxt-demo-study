@@ -10,7 +10,8 @@ export default defineEventHandler(async (event) => {
     console.log('Auth middleware - pathname:', pathname, 'isLogin:', isLogin, 'userName:', userName)
 
     // 检查是否是需要认证的 API 路径
-    if (pathname.startsWith('/api/test') || pathname.startsWith('/api/users')) {
+    // 排除登录接口 /api/users/login
+    if ((pathname.startsWith('/api/test') || pathname.startsWith('/api/users')) && pathname !== '/api/users/login') {
         if (!isLogin) {
             // 使用内置的 createError 方便快捷返回 http 错误
             throw createError({

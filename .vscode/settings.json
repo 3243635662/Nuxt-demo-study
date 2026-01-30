@@ -1,6 +1,22 @@
 {
-    "cSpell.words": [
-        "Nuxt"
-    ],
-    "editorjumper.selectedIDE": "CodeFlick"
+  "cSpell.words": [
+    "antfu",
+    "bilibili",
+    "fanblog",
+    "fanfan",
+    "Nuxt",
+    "nuxtjs",
+    "pinia",
+    "slidev",
+    "tdesign",
+    "tsdown",
+    "turborepo",
+    "unocss",
+    "usergroup",
+    "vite",
+    "vitepress",
+    "vitest",
+    "vueuse"
+  ],
+  "editorjumper.selectedIDE": "CodeFlick"
 }
