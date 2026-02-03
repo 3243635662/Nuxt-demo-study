@@ -68,223 +68,15 @@
       </p>
 
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-        <!-- Data Fetching Card -->
-        <div
-          class="p-6 bg-white rounded-3xl border transition-all duration-300 group lg:p-8 border-slate-200 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div
-            class="flex justify-center items-center mb-6 w-16 h-16 text-blue-500 bg-blue-50 rounded-2xl"
-          >
-            <Icon name="tdesign:data-base" class="w-8 h-8" />
-          </div>
-          <h3 class="mb-3 text-xl font-semibold lg:text-2xl text-slate-800">
-            数据获取
-          </h3>
-          <p class="mb-6 leading-relaxed text-slate-500">
-            学习 Nuxt 3 中三种主要的数据获取方式：useFetch、$fetch 和
-            useAsyncData
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <NuxtLink
-              to="/news/useFetch/bilibili"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              useFetch
-              <Icon name="tdesign:arrow-right" class="w-4" />
-            </NuxtLink>
-            <NuxtLink
-              to="/news/$fetch/bilibili"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              $fetch
-              <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-            </NuxtLink>
-            <NuxtLink
-              to="/news/useAsyncData/bilibili"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              useAsyncData
-              <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-            </NuxtLink>
-          </div>
-        </div>
-
-        <!-- User Management for learn routes Card -->
-        <div
-          class="p-6 bg-white rounded-2xl border transition-all duration-300 group lg:p-8 border-slate-200 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div
-            class="flex justify-center items-center mb-6 w-16 h-16 text-emerald-500 bg-emerald-50 rounded-2xl"
-          >
-            <Icon name="tdesign:usergroup" class="w-8 h-8" />
-          </div>
-          <h3 class="mb-3 text-xl font-semibold lg:text-2xl text-slate-800">
-            用户管理
-          </h3>
-          <p class="mb-6 leading-relaxed text-slate-500">
-            学习路由参数处理、动态路由和页面间的数据传递
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <NuxtLink
-              to="/users"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              用户列表
-              <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-            </NuxtLink>
-            <NuxtLink
-              v-if="user.isLogin"
-              to="/users/2"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              用户详情
-              <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-            </NuxtLink>
-          </div>
-        </div>
-
-        <!-- Authentication Card -->
-        <div
-          class="p-6 bg-white rounded-2xl border transition-all duration-300 group lg:p-8 border-slate-200 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div
-            class="flex justify-center items-center mb-6 w-16 h-16 text-violet-500 bg-violet-50 rounded-2xl"
-          >
-            <Icon name="heroicons:shield-check" class="w-8 h-8" />
-          </div>
-          <h3 class="mb-3 text-xl font-semibold lg:text-2xl text-slate-800">
-            认证状态
-          </h3>
-          <p class="mb-6 leading-relaxed text-slate-500">
-            学习如何使用 useCurrentUser 管理用户认证状态
-          </p>
-          <div class="flex flex-wrap gap-2 items-center">
-            <NuxtLink
-              v-if="!user.isLogin"
-              to="/login"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              登录页面
-              <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-            </NuxtLink>
-            <span
-              class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-full"
-              :class="
-                user.isLogin
-                  ? 'bg-emerald-50 text-emerald-500'
-                  : 'bg-amber-50 text-amber-500'
-              "
-            >
-              {{ user.isLogin ? "已登录" : "未登录" }}
-            </span>
-          </div>
-        </div>
-
-        <!-- 静态资源存放 -->
-        <div
-          class="p-6 bg-white rounded-2xl border transition-all duration-300 group lg:p-8 border-slate-200 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div
-            class="flex justify-center items-center mb-6 w-16 h-16 text-orange-500 bg-orange-50 rounded-2xl"
-          >
-            <Icon name="heroicons:folder-open" class="w-8 h-8" />
-          </div>
-          <h3 class="mb-3 text-xl font-semibold lg:text-2xl text-slate-800">
-            静态资源管理
-          </h3>
-          <p class="mb-6 leading-relaxed text-slate-500">
-            学习 Nuxt 3 中 public 和 assets 文件夹的区别与使用场景
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <NuxtLink
-              to="/assets-guide"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              查看详情
-              <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-            </NuxtLink>
-          </div>
-        </div>
-
-        <!-- SEO 优化 -->
-        <div
-          class="p-6 bg-white rounded-2xl border transition-all duration-300 group lg:p-8 border-slate-200 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div
-            class="flex justify-center items-center mb-6 w-16 h-16 text-teal-500 bg-teal-50 rounded-2xl"
-          >
-            <Icon name="heroicons:heart" class="w-8 h-8" />
-          </div>
-          <h3 class="mb-3 text-xl font-semibold lg:text-2xl text-slate-800">
-            SEO 优化
-          </h3>
-          <p class="mb-6 leading-relaxed text-slate-500">
-            学习 Nuxt 3 中的 SEO 配置，包括 useHead、useSeoMeta 和 Meta
-            组件的使用
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <NuxtLink
-              to="/seo-guide"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              查看详情
-              <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-            </NuxtLink>
-          </div>
-        </div>
-
-        <!-- Server定义接口 -->
-        <div
-          class="p-6 bg-white rounded-2xl border transition-all duration-300 group lg:p-8 border-slate-200 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div
-            class="flex justify-center items-center mb-6 w-16 h-16 text-indigo-500 bg-indigo-50 rounded-2xl"
-          >
-            <Icon name="heroicons:server" class="w-8 h-8" />
-          </div>
-          <h3 class="mb-3 text-xl font-semibold lg:text-2xl text-slate-800">
-            Server 定义接口
-          </h3>
-          <p class="mb-6 leading-relaxed text-slate-500">
-            学习如何在 Nuxt 3 中使用 server 目录定义 API
-            接口，支持路由、参数和请求处理
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <NuxtLink
-              to="/server-demo"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              查看详情
-              <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-            </NuxtLink>
-          </div>
-        </div>
-
-        <!-- Redis 缓存 -->
-        <div
-          class="p-6 bg-white rounded-2xl border transition-all duration-300 group lg:p-8 border-slate-200 hover:-translate-y-1 hover:shadow-xl"
-        >
-          <div
-            class="flex justify-center items-center mb-6 w-16 h-16 text-red-500 bg-red-50 rounded-2xl"
-          >
-            <Icon name="simple-icons:redis" class="w-8 h-8" />
-          </div>
-          <h3 class="mb-3 text-xl font-semibold lg:text-2xl text-slate-800">
-            Redis 缓存
-          </h3>
-          <p class="mb-6 leading-relaxed text-slate-500">
-            unstorage 缓存结合 Redis 缓存，提高应用性能
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <NuxtLink
-              to="/server-demo/redis"
-              class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-            >
-              查看详情
-              <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-            </NuxtLink>
-          </div>
-        </div>
+        <HomeModuleCard
+          v-for="card in moduleCards"
+          :key="card.title"
+          :icon="card.icon"
+          :title="card.title"
+          :description="card.description"
+          :icon-color-class="card.iconColorClass"
+          :links="card.links"
+        />
       </div>
     </section>
 
@@ -326,7 +118,8 @@
 </template>
 
 <script setup lang="ts">
-const user = useCurrentUser();
+// 使用 composable 获取模块卡片数据
+const { moduleCards } = useHomeModuleCardData();
 
 // 拿取Nuxt客户端的plugins暴露出来的东西需要在原有的名字前加$
 const { $user } = useNuxtApp();

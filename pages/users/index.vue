@@ -1,17 +1,17 @@
 <template>
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+  <div class="px-4 py-8 mx-auto max-w-5xl sm:px-6">
     <!-- Header Section -->
-    <header class="flex items-center justify-between mb-8">
+    <header class="flex justify-between items-center mb-8">
       <NuxtLink
         to="/"
-        class="inline-flex items-center gap-2 text-slate-500 font-medium transition-colors duration-200 hover:text-blue-500"
+        class="inline-flex gap-2 items-center font-medium transition-colors duration-200 text-slate-500 hover:text-blue-500"
       >
         <Icon name="heroicons:arrow-left" class="w-5 h-5" />
         返回首页
       </NuxtLink>
 
       <div
-        class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-500 rounded-full font-semibold text-sm"
+        class="inline-flex gap-2 items-center px-4 py-2 text-sm font-semibold text-blue-500 bg-blue-50 rounded-full"
       >
         <Icon name="heroicons:users" class="w-4 h-4" />
         用户管理
@@ -19,93 +19,80 @@
     </header>
 
     <!-- Page Title -->
-    <div class="text-center mb-12">
-      <h1 class="text-4xl sm:text-5xl font-bold text-slate-800 mb-3">
+    <div class="mb-12 text-center">
+      <h1 class="mb-3 text-4xl font-bold sm:text-5xl text-slate-800">
         用户列表
       </h1>
-      <p class="text-slate-500 text-lg">学习动态路由和路由参数处理</p>
+      <p class="text-lg text-slate-500">学习动态路由和路由参数处理</p>
     </div>
 
-    <!-- Concept Explanation -->
+    <!-- Core concept -->
     <div class="mb-12">
-      <h2 class="text-xl font-semibold text-slate-800 mb-6">核心概念</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div
-          class="group bg-white border border-slate-200 rounded-xl p-6 transition-all duration-200 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/15"
-        >
-          <div
-            class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4"
-          >
-            <Icon name="heroicons:bars-3" class="w-6 h-6 text-blue-500" />
-          </div>
-          <h3 class="font-semibold text-slate-800 mb-2">动态路由</h3>
-          <p class="text-slate-500 text-sm leading-relaxed">
-            使用 <code class="text-blue-500 font-mono text-xs">[id].vue</code>
-            创建动态路由，通过
-            <code class="text-blue-500 font-mono text-xs"
-              >route.params.id</code
-            >
-            获取参数
-          </p>
-        </div>
-        <div
-          class="group bg-white border border-slate-200 rounded-xl p-6 transition-all duration-200 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/15"
-        >
-          <div
-            class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4"
-          >
-            <Icon name="heroicons:clock" class="w-6 h-6 text-blue-500" />
-          </div>
-          <h3 class="font-semibold text-slate-800 mb-2">路由导航</h3>
-          <p class="text-slate-500 text-sm leading-relaxed">
-            使用 <code class="text-blue-500 font-mono text-xs">NuxtLink</code>
-            组件实现客户端导航，或
-            <code class="text-blue-500 font-mono text-xs">navigateTo()</code>
-            函数编程式导航
-          </p>
-        </div>
-        <div
-          class="group bg-white border border-slate-200 rounded-xl p-6 transition-all duration-200 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/15"
-        >
-          <div
-            class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4"
-          >
-            <Icon name="heroicons:users" class="w-6 h-6 text-blue-500" />
-          </div>
-          <h3 class="font-semibold text-slate-800 mb-2">useRoute</h3>
-          <p class="text-slate-500 text-sm leading-relaxed">
-            使用
-            <code class="text-blue-500 font-mono text-xs">useRoute()</code>
-            Hook 获取当前路由信息，包括路径、参数和查询字符串
-          </p>
-        </div>
+      <h2 class="mb-6 text-xl font-semibold text-slate-800">核心概念</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <UsersCoreConceptCard icon="heroicons:bars-3" title="动态路由">
+          使用
+          <GeneralCodeHighlight
+            content="[id].vue"
+            highlightClass="bg-blue-50 text-blue-600 px-1.5 py-0.5"
+          />
+          创建动态路由，通过
+          <GeneralCodeHighlight
+            content="route.params.id"
+            highlightClass="bg-blue-50 text-blue-600 px-1.5 py-0.5"
+          />
+          获取参数
+        </UsersCoreConceptCard>
+
+        <UsersCoreConceptCard icon="heroicons:clock" title="路由导航">
+          使用
+          <GeneralCodeHighlight
+            content="NuxtLink"
+            highlightClass="bg-blue-50 text-blue-600 px-1.5 py-0.5"
+          />
+          组件实现客户端导航，或
+          <GeneralCodeHighlight
+            content="navigateTo()"
+            highlightClass="bg-blue-50 text-blue-600 px-1.5 py-0.5"
+          />
+          函数编程式导航
+        </UsersCoreConceptCard>
+
+        <UsersCoreConceptCard icon="heroicons:users" title="useRoute">
+          使用
+          <GeneralCodeHighlight
+            content="useRoute()"
+            highlightClass="bg-blue-50 text-blue-600 px-1.5 py-0.5"
+          />
+          Hook 获取当前路由信息，包括路径、参数和查询字符串
+        </UsersCoreConceptCard>
       </div>
     </div>
 
     <!-- Users List -->
     <div class="mb-12">
-      <h2 class="text-xl font-semibold text-slate-800 mb-6">用户列表</h2>
+      <h2 class="mb-6 text-xl font-semibold text-slate-800">用户列表</h2>
       <div class="space-y-4">
         <NuxtLink
           v-for="user in users"
           :key="user.id"
           :to="`/users/${user.id}`"
-          class="group flex items-center gap-4 p-4 sm:p-6 bg-white border border-slate-200 rounded-xl transition-all duration-200 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/15 hover:translate-x-1"
+          class="flex gap-4 items-center p-4 bg-white rounded-xl border transition-all duration-200 group sm:p-6 border-slate-200 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/15 hover:translate-x-1"
         >
           <div
-            class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center flex-shrink-0"
+            class="flex flex-shrink-0 justify-center items-center w-14 h-14 bg-blue-50 rounded-full"
           >
             <Icon name="heroicons:user" class="w-7 h-7 text-blue-500" />
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-semibold text-slate-800 text-lg mb-0.5">
+            <h3 class="mb-0.5 text-lg font-semibold text-slate-800">
               {{ user.name }}
             </h3>
-            <p class="text-slate-500 text-sm truncate">{{ user.email }}</p>
+            <p class="text-sm truncate text-slate-500">{{ user.email }}</p>
           </div>
           <Icon
             name="heroicons:arrow-right"
-            class="w-5 h-5 text-slate-400 flex-shrink-0 transition-colors duration-200 group-hover:text-blue-500"
+            class="flex-shrink-0 w-5 h-5 transition-colors duration-200 text-slate-400 group-hover:text-blue-500"
           />
         </NuxtLink>
       </div>
@@ -113,16 +100,16 @@
 
     <!-- Code Example -->
     <div>
-      <h2 class="text-xl font-semibold text-slate-800 mb-6">代码示例</h2>
-      <div class="bg-slate-800 rounded-xl overflow-hidden">
+      <h2 class="mb-6 text-xl font-semibold text-slate-800">代码示例</h2>
+      <div class="overflow-hidden rounded-xl bg-slate-800">
         <div class="flex gap-2 p-4 bg-slate-700">
-          <span class="w-3 h-3 rounded-full bg-red-500" />
-          <span class="w-3 h-3 rounded-full bg-yellow-500" />
-          <span class="w-3 h-3 rounded-full bg-green-500" />
+          <span class="w-3 h-3 bg-red-500 rounded-full" />
+          <span class="w-3 h-3 bg-yellow-500 rounded-full" />
+          <span class="w-3 h-3 bg-green-500 rounded-full" />
         </div>
         <pre
-          class="p-6 overflow-x-auto"
-        ><code class="text-slate-200 font-mono text-sm leading-relaxed"><span class="text-slate-500">// 获取路由参数</span>
+          class="overflow-x-auto p-6"
+        ><code class="font-mono text-sm leading-relaxed text-slate-200"><span class="text-slate-500">// 获取路由参数</span>
 <span class="text-purple-400">const</span> route = <span class="text-blue-400">useRoute</span>()
 
 <span class="text-slate-500">// 访问动态路由参数</span>

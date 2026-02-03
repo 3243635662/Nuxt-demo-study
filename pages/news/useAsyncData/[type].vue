@@ -53,9 +53,9 @@
       </div>
       <div class="p-6 bg-white rounded-xl border border-slate-200">
         <h3 class="mb-4 text-base font-semibold text-slate-800">缓存机制</h3>
-        <div class="overflow-x-auto p-4 rounded-lg bg-slate-800">
+        <div class="overflow-x-auto p-4 max-w-full rounded-lg bg-slate-800">
           <pre
-            class="font-mono text-xs leading-relaxed text-slate-200"
+            class="font-mono text-xs leading-relaxed whitespace-pre-wrap break-all text-slate-200"
           ><code>const { data } = await useAsyncData(
   `news-${type}`,  // 缓存 key
   () => $fetch(url),
@@ -137,7 +137,7 @@
     >
       <!-- Info Bar -->
       <div
-        class="flex flex-wrap gap-4 items-center px-6 py-4 border-b sm:gap-6 bg-slate-50 border-slate-200"
+        class="flex flex-col gap-3 items-start px-4 py-4 border-b sm:flex-row sm:flex-wrap sm:items-center sm:gap-6 sm:px-6 bg-slate-50 border-slate-200"
       >
         <div class="flex gap-2 items-center text-sm text-slate-500">
           <Icon name="heroicons:bell" class="w-4 h-4" />
@@ -154,7 +154,7 @@
         <button
           @click="handleRefresh"
           :disabled="pending"
-          class="inline-flex gap-2 items-center px-4 py-2 font-medium text-white bg-emerald-500 rounded-lg transition-colors duration-200 sm:ml-auto hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="inline-flex gap-2 justify-center items-center px-4 py-2 w-full font-medium text-white bg-emerald-500 rounded-lg transition-colors duration-200 sm:justify-start sm:w-auto sm:ml-auto hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Icon
             name="heroicons:arrow-path"
@@ -170,10 +170,10 @@
         <li
           v-for="(item, index) in data.list"
           :key="index"
-          class="flex gap-4 items-center px-6 py-4 transition-colors duration-200 hover:bg-slate-50"
+          class="flex gap-3 items-start px-4 py-4 transition-colors duration-200 sm:gap-4 sm:items-center sm:px-6 hover:bg-slate-50"
         >
           <span
-            class="w-8 font-semibold text-center"
+            class="flex-shrink-0 w-6 font-semibold text-center sm:w-8"
             :class="index < 3 ? 'text-red-500' : 'text-slate-400'"
           >
             {{ index + 1 }}
@@ -181,7 +181,7 @@
           <a
             :href="item.url"
             target="_blank"
-            class="flex flex-1 gap-2 items-center transition-colors duration-200 text-slate-700 hover:text-emerald-600"
+            class="flex flex-1 gap-2 items-center min-w-0 transition-colors duration-200 text-slate-700 hover:text-emerald-600"
           >
             <span class="flex-1 truncate">{{ item.title }}</span>
             <Icon
@@ -189,7 +189,7 @@
               class="flex-shrink-0 w-4 h-4 text-slate-400"
             />
           </a>
-          <span class="text-sm font-semibold text-red-500 whitespace-nowrap">
+          <span class="flex-shrink-0 text-sm font-semibold text-red-500 whitespace-nowrap">
             {{ formatHotValue(item.hot_value) }}
           </span>
         </li>

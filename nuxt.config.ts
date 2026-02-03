@@ -3,7 +3,8 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   modules: [
     "@nuxt/icon",
-    '@nuxtjs/tailwindcss'
+    '@nuxtjs/tailwindcss',
+    '@vee-validate/nuxt'
   ],
   devtools: {
     enabled: true,
