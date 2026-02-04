@@ -4,14 +4,14 @@
     <header class="flex justify-between items-center mb-8">
       <NuxtLink
         to="/"
-        class="inline-flex gap-2 items-center font-medium transition-colors duration-200 text-slate-500 hover:text-blue-500"
+        class="inline-flex gap-2 justify-center items-center font-medium transition-colors duration-200 text-slate-500 hover:text-blue-500"
       >
         <Icon name="heroicons:arrow-left" class="w-5 h-5" />
         返回首页
       </NuxtLink>
 
       <div
-        class="inline-flex gap-2 items-center px-4 py-2 text-sm font-semibold text-blue-500 bg-blue-50 rounded-full"
+        class="inline-flex gap-2 justify-center items-center px-4 py-2 text-sm font-semibold text-blue-500 bg-blue-50 rounded-full"
       >
         <Icon name="heroicons:lock-closed" class="w-4 h-4" />
         用户认证

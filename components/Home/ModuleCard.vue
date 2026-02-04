@@ -31,14 +31,14 @@
 </template>
 
 <script setup lang="ts">
-import type { LinkItem } from "@/types/home";
+import type { LinkItemType } from "@/types/home";
 
 interface ModuleCardProps {
   icon: string;
   title: string;
   description: string;
   iconColorClass: string;
-  links: LinkItem[];
+  links: LinkItemType[];
 }
 
 withDefaults(defineProps<ModuleCardProps>(), {
