@@ -1,11 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
-  modules: [
-    "@nuxt/icon",
-    '@nuxtjs/tailwindcss',
-    '@vee-validate/nuxt'
-  ],
+  modules: ["@nuxt/icon", "@nuxtjs/tailwindcss", "@vee-validate/nuxt"],
   devtools: {
     enabled: true,
 
@@ -38,6 +34,11 @@ export default defineNuxtConfig({
   //     }
   //   }
   // },
+  // nitro: {
+  //   externals: {
+  //     inline: ["@prisma/client", "@prisma/adapter-mariadb"],
+  //   },
+  // },
   // 配置一个环境变量 使得项目更安全 避免将敏感信息直接写在代码中
   runtimeConfig: {
     // 在后端是可以被读取的，前端不能直接访问（得到一个undefined）
@@ -51,10 +52,22 @@ export default defineNuxtConfig({
       host: "",
       port: 0,
     },
+    bcrypt: {
+      saltRounds: 10,
+    },
+    jwt: {
+      secret: "",
+      expiresIn: 60 * 60, // 过期时间为1天
+    },
   },
   tailwindcss: {
     exposeConfig: true,
-  }
+  },
+  vite: {
+    optimizeDeps: {
+      exclude: ["@prisma/client", "@prisma/client-runtime-utils"],
+    },
+  },
 });
 
 // 那么要在不同的页面设置好head，就可以在不同的的页面组件中使用一些组合式函数 比如useHead,useSeoMeta

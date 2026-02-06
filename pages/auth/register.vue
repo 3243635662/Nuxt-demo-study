@@ -87,14 +87,31 @@
 import { useForm } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import { registerSchema, type RegisterFormType } from "@/validators/user";
+import type { apiErrorType } from "~/shared/types/error";
 
 const { handleSubmit, isSubmitting } = useForm<RegisterFormType>({
   validationSchema: toTypedSchema(registerSchema),
 });
 
 const onSubmit = handleSubmit(async (values) => {
-  console.log(values);
+  try {
+    const res = await $fetch("/api/user/register", {
+      method: "POST",
+      body: values,
+    });
+    alert(res.message); // 显示成功消息
+  } catch (error: any) {
+    // 1. 提取错误信息（Nuxt的$fetch会将服务端错误包装在error.data中）
+    const errorMessage = error.data?.message || "注册失败，请稍后重试";
+
+    alert(errorMessage);
+
+    // 3. 详细调试信息（开发环境用）
+    console.error("注册错误详情:", {
+      statusCode: error.status,
+      message: error.data?.message,
+      field: error.data?.field, // 服务端返回的具体错误字段
+    });
+  }
 });
 </script>
-
-<style scoped lang="scss"></style>

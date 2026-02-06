@@ -123,8 +123,8 @@ const { handleSubmit, isSubmitting } = useForm<LoginFormType>({
   validationSchema: toTypedSchema(loginSchema),
   initialValues: {
     username: "fanfan",
-    password: "xrf123",
-    email: "fanfan0521@yeah.net",
+    password: "123456x",
+    email: "h3212278838@gmail.com",
   },
 });
 
@@ -146,10 +146,6 @@ const onFormSubmit = handleSubmit(async (values: LoginFormType) => {
     currentUser.value.username = values.username;
     currentUser.value.password = values.password;
     currentUser.value.isLogin = true;
-
-    // 设置 cookie
-    const cookie = useCookie("isLogin", { maxAge: 60 * 60 * 24 * 7 });
-    cookie.value = "true";
 
     const userNameCookie = useCookie("userName", { maxAge: 60 * 60 * 24 * 7 });
     userNameCookie.value = values.username;

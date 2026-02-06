@@ -196,7 +196,7 @@ const data = await $fetch.client(url)</code></pre>
 </template>
 
 <script setup lang="ts">
-import type { NewsResponse } from "@/types/news";
+import type { NewsResponse } from "~/shared/types/news";
 
 const route = useRoute();
 const ApiUrl = "https://uapis.cn/api/v1/misc/hotboard";

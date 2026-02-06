@@ -1,5 +1,13 @@
-import type { EventHandler } from 'h3'
-import { getCookie, createError } from 'h3'
+import type { EventHandler } from "h3";
+import { getCookie, createError } from "h3";
+import jwt from "jsonwebtoken";
+
+interface JwtPayload {
+  userId: string;
+  username: string;
+  iat?: number;
+  exp?: number;
+}
 
 /**
  * 定义需要认证的 API 处理器
@@ -7,105 +15,95 @@ import { getCookie, createError } from 'h3'
  * @returns 包装后的处理器，自动处理认证逻辑
  */
 export const defineAuthResponseHandler = (handler: EventHandler) => {
-  // ? 使用unstorage(key-value)获取用户信息
-
-  // return defineEventHandler(async (event) => {
-
-  //   // 从unstorage(key-value)获取用户信息
-  //   const currentUser = await useStorage().getItem('currentUser')
-  //   if (!currentUser) {
-  //     // 未登录，返回 401 错误
-  //     throw createError({
-  //       statusCode: 401,
-  //       message: 'Unauthorized - 请先登录',
-  //       statusMessage: '未授权访问'
-  //     })
-  //   } else {
-  //     // 已登录，将用户信息添加到 event.context
-  //     event.context.user = currentUser
-  //     // 执行原始处理器
-  //     const response = await handler(event)
-  //     return {
-  //       ...response,
-  //       _meta: {
-  //         timestamp: new Date().toISOString(),
-  //         user: currentUser
-  //       }
-  //     }
-  //   }
-  // })
-
-  // ? 使用cookie简单模拟
-
   return defineEventHandler(async (event) => {
-    // 1. 从 cookie 读取登录状态
-    const isLogin = getCookie(event, 'isLogin') === 'true'
-    const userName = getCookie(event, 'userName') || ''
+    // 1. 从 cookie 读取 token
+    const token = getCookie(event, "token");
 
-    console.log('Auth Handler - isLogin:', isLogin, 'userName:', userName)
+    console.log("Auth Handler - token:", token ? "exists" : "missing");
 
-    // 2. 检查是否登录
-    if (!isLogin) {
-      // 未登录，返回 401 错误
+    // 2. 检查 token 是否存在
+    if (!token) {
       throw createError({
         statusCode: 401,
-        message: 'Unauthorized - 请先登录',
-        statusMessage: '未授权访问'
-      })
+        message: "Unauthorized - 请先登录",
+        statusMessage: "未授权访问",
+      });
     }
 
-    // 3. 已登录，将用户信息添加到 event.context
-    event.context.user = {
-      isLogin,
-      userName
+    // 3. 验证 JWT token
+    const config = useRuntimeConfig();
+    let decoded: JwtPayload;
+    try {
+      decoded = jwt.verify(token, config.jwt.secret) as JwtPayload;
+    } catch (error) {
+      deleteCookie(event, "token");
+      throw createError({
+        statusCode: 401,
+        message: "Unauthorized - Token 无效或已过期",
+        statusMessage: "未授权访问",
+      });
     }
 
-    // 4. 执行原始处理器
-    const response = await handler(event)
+    // 4. 将用户信息添加到 event.context
+    const userInfo = {
+      userId: decoded.userId,
+      username: decoded.username,
+    };
+    event.context.user = userInfo;
 
-    // 5. 可以在这里添加统一的响应处理逻辑
-    // 例如：添加时间戳、格式化响应等
+    console.log("Auth Handler - user:", decoded.username);
+
+    // 5. 执行原始处理器
+    const response = await handler(event);
+
+    // 6. 添加统一的响应处理逻辑
     return {
       ...response,
       _meta: {
         timestamp: new Date().toISOString(),
-        user: userName
-      }
-    }
-  })
-
-
-}
+        user: decoded.username,
+      },
+    };
+  });
+};
 
 /**
  * 定义可选认证的 API 处理器
  * 如果已登录，会在响应中包含用户信息
  */
 export const defineOptionalAuthHandler = (handler: EventHandler) => {
-  // ?从 cookie 读取登录状态
   return defineEventHandler(async (event) => {
-    const isLogin = getCookie(event, 'isLogin') === 'true'
-    const userName = getCookie(event, 'userName') || ''
+    // 从 cookie 读取 token
+    const token = getCookie(event, "token");
 
-    console.log('Optional Auth Handler - isLogin:', isLogin, 'userName:', userName)
+    console.log("Optional Auth Handler - token:", token ? "exists" : "missing");
 
     // 无论是否登录都执行处理器
-    const response = await handler(event)
+    const response = await handler(event);
 
-    // 如果已登录，添加用户信息
-    if (isLogin) {
-      event.context.user = {
-        isLogin,
-        userName
-      }
+    // 如果 token 存在，验证并添加用户信息
+    if (token) {
+      const config = useRuntimeConfig();
+      try {
+        const decoded = jwt.verify(token, config.jwt.secret) as JwtPayload;
+        const userInfo = {
+          userId: decoded.userId,
+          username: decoded.username,
+        };
+        event.context.user = userInfo;
 
-      return {
-        ...response,
-        _meta: {
-          timestamp: new Date().toISOString(),
-          user: userName,
-          authenticated: true
-        }
+        return {
+          ...response,
+          _meta: {
+            timestamp: new Date().toISOString(),
+            user: decoded.username,
+            authenticated: true,
+          },
+        };
+      } catch (error) {
+        deleteCookie(event, "token");
+        // Token 验证失败，视为未登录
+        console.log("Optional Auth Handler - token verification failed");
       }
     }
 
@@ -115,27 +113,8 @@ export const defineOptionalAuthHandler = (handler: EventHandler) => {
       _meta: {
         timestamp: new Date().toISOString(),
         user: undefined,
-        authenticated: false
-      }
-    }
-  })
-
-  //  使用unstorage(key-value)获取用户信息
-  // return defineEventHandler(async (event) => {
-  //   // 从unstorage(key-value)获取用户信息
-  //   const currentUser = await useStorage().getItem('currentUser')
-  //   if (currentUser) {
-  //     // 已登录，将用户信息添加到 event.context
-  //     event.context.user = currentUser
-  //   }
-  //   // 执行原始处理器
-  //   const response = await handler(event)
-  //   return {
-  //     ...response,
-  //     _meta: {
-  //       timestamp: new Date().toISOString(),
-  //       user: currentUser || undefined
-  //     }
-  //   }
-  // })
-}
+        authenticated: false,
+      },
+    };
+  });
+};

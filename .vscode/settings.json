@@ -18,5 +18,8 @@
     "vitest",
     "vueuse"
   ],
-  "editorjumper.selectedIDE": "CodeFlick"
+  "prisma.showPrismaDataPlatformAlert": false,
+  "prisma.ignoreEnvVarDiagnostics": true,
+  "prisma.schemaDiagnostics": false,
+  "prisma.showPrismaLanguageServerLogs": false
 }

@@ -1,38 +1,74 @@
-import { loginSchema } from '~/validators/user'
-const usersList = [
-    {
-        username: 'admin',
-        password: '123456'
-    },
-    {
-        username: 'fanfan',
-        password: 'xrf123'
+import { loginSchema } from "~/validators/user";
+import { prisma } from "@/server/utils/prisma";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import { apiResponseType } from "~/shared/types/error";
+import { loginResponseType } from "~/shared/types/user";
+export default defineOptionalAuthHandler(
+  async (event): Promise<apiResponseType<loginResponseType>> => {
+    const res = await runValidate(
+      loginSchema,
+      event,
+      400,
+      "登录失败",
+      readBody(event),
+    );
+
+    const { username, password } = res.data;
+
+    // 查找用户（包含密码用于验证）
+    const userWithPassword = await prisma.user.findUnique({
+      where: { username },
+    });
+    if (!userWithPassword) {
+      throw createError({
+        statusCode: 401,
+        statusMessage: "登录失败",
+        message: "用户名或密码错误",
+      });
     }
-]
 
-
-export default defineOptionalAuthHandler(async (event) => {
-    // 这里使用H3的readValidatedBody方法，与zod结合使用
-    // 这里关键是记得使用safeParse方法，而不是parse方法  如果使用parse方法，会抛出异常 而使用safeParse方法，会返回一个对象，包含success和data属性  根据success属性判断是否验证成功  而不需要try-catch捕获异常 更加简洁
-    const result = await runValidate(loginSchema, event, 403, '验证失败', null)
-    const body = result.data
-
-    // 登录逻辑...
-    // const body = await readBody<{ username: string, password: string }>(event)
-
-    // 验证用户名和密码
-    const user = usersList.find(u => u.username === body.username && u.password === body.password)
-    if (!user) {
-        return {
-            message: '用户名或密码错误'
-        }
+    // 验证密码
+    const isPasswordValid = await bcrypt.compare(
+      password,
+      userWithPassword.password,
+    );
+    if (!isPasswordValid) {
+      throw createError({
+        statusCode: 401,
+        statusMessage: "登录失败",
+        message: "用户名或密码错误",
+      });
     }
-    // 使用Nitro内置的unstorage(key-value)存储用户信息
-    const currentUser = { username: body.username }
-    await useStorage().setItem('currentUser', currentUser)
+
+    // 构造返回的用户对象（排除 password）
+    const { password: _, ...userWithoutPassword } = userWithPassword;
+
+    // 生成 JWT Token
+    const config = useRuntimeConfig();
+    const token = jwt.sign(
+      { userId: userWithPassword.id, username: userWithPassword.username },
+      config.jwt.secret,
+      { expiresIn: config.jwt.expiresIn },
+    );
+
+    // 使用 Nitro 内置的 unstorage 存储用户信息（可选）
+    const currentUser = {
+      username: userWithPassword.username,
+      userId: userWithPassword.id,
+    };
+    await useStorage().setItem(`user:${userWithPassword.id}`, currentUser);
+
+    setCookie(event, "token", token, {
+      maxAge: config.jwt.expiresIn,
+    });
     return {
-        message: '登录成功',
-        currentUser
-    }
-
-})
+      statusCode: 200,
+      statusMessage: "登录成功",
+      message: "用户登录成功",
+      data: {
+        user: userWithoutPassword,
+      },
+    };
+  },
+);

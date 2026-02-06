@@ -189,7 +189,9 @@
               class="flex-shrink-0 w-4 h-4 text-slate-400"
             />
           </a>
-          <span class="flex-shrink-0 text-sm font-semibold text-red-500 whitespace-nowrap">
+          <span
+            class="flex-shrink-0 text-sm font-semibold text-red-500 whitespace-nowrap"
+          >
             {{ formatHotValue(item.hot_value) }}
           </span>
         </li>
@@ -207,7 +209,7 @@
 </template>
 
 <script setup lang="ts">
-import type { NewsResponse } from "@/types/news";
+import type { NewsResponse } from "~/shared/types/news";
 
 const route = useRoute();
 const ApiUrl = "https://uapis.cn/api/v1/misc/hotboard";

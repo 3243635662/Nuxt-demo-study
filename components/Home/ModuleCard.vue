@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import type { LinkItemType } from "@/types/home";
+import type { LinkItemType } from "~/shared/types/home";
 
 interface ModuleCardProps {
   icon: string;
@@ -48,5 +48,3 @@ withDefaults(defineProps<ModuleCardProps>(), {
   iconColorClass: "text-violet-500 bg-violet-50",
 });
 </script>
-
-<style scoped lang="scss"></style>

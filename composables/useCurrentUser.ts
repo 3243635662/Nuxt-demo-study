@@ -1,4 +1,4 @@
-import type { userProps } from "@/types/user";
+import type { userProps } from "~/shared/types/user";
 
 // 就像pinia那样写了
 export const useCurrentUser = () => {

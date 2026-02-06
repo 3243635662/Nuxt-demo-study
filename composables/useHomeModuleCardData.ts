@@ -1,5 +1,5 @@
 // 首页模块卡片数据
-import type { ModuleCardDataType } from "@/types/home";
+import type { ModuleCardDataType } from "~/shared/types/home";
 
 // 获取所有模块卡片数据
 export const useHomeModuleCardData = () => {
@@ -37,6 +37,11 @@ export const useHomeModuleCardData = () => {
         {
           to: "/auth/login",
           text: "登录页面",
+          show: !currentUser.value.isLogin,
+        },
+        {
+          to: "/auth/register",
+          text: "注册页面",
           show: !currentUser.value.isLogin,
         },
       ],
