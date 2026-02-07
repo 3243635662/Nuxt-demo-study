@@ -1,12 +1,12 @@
 import type { EventHandler } from "h3";
 import { getCookie, createError } from "h3";
 import jwt from "jsonwebtoken";
+import { email } from "zod";
 
 interface JwtPayload {
   userId: string;
   username: string;
-  iat?: number;
-  exp?: number;
+  email: string;
 }
 
 /**
@@ -48,6 +48,7 @@ export const defineAuthResponseHandler = (handler: EventHandler) => {
     const userInfo = {
       userId: decoded.userId,
       username: decoded.username,
+      email: decoded.email,
     };
     event.context.user = userInfo;
 
@@ -62,6 +63,7 @@ export const defineAuthResponseHandler = (handler: EventHandler) => {
       _meta: {
         timestamp: new Date().toISOString(),
         user: decoded.username,
+        authenticated: true,
       },
     };
   });

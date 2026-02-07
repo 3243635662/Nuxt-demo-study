@@ -123,5 +123,5 @@ const { moduleCards } = useHomeModuleCardData();
 
 // 拿取Nuxt客户端的plugins暴露出来的东西需要在原有的名字前加$
 const { $user } = useNuxtApp();
-console.log($user);
+// console.log($user);
 </script>

@@ -17,15 +17,16 @@
       {{ description }}
     </p>
     <div class="flex flex-wrap gap-2">
-      <NuxtLink
-        v-for="link in links"
-        :key="link.to"
-        :to="link.to"
-        class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
-      >
-        {{ link.text }}
-        <Icon name="tdesign:arrow-right" class="w-4 h-4" />
-      </NuxtLink>
+      <template v-for="link in links" :key="link.to">
+        <NuxtLink
+          v-if="link.show"
+          :to="link.to"
+          class="inline-flex gap-1 items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 bg-slate-100 text-slate-600 hover:bg-blue-500 hover:text-white"
+        >
+          {{ link.text }}
+          <Icon name="tdesign:arrow-right" class="w-4 h-4" />
+        </NuxtLink>
+      </template>
     </div>
   </div>
 </template>

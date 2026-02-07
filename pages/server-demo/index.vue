@@ -1,17 +1,17 @@
 <template>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="px-4 py-8 mx-auto max-w-6xl sm:px-6 lg:px-8">
     <!-- Header -->
-    <header class="flex items-center justify-between mb-12">
+    <header class="flex justify-between items-center mb-12">
       <NuxtLink
         to="/"
-        class="inline-flex items-center gap-2 text-slate-500 hover:text-indigo-500 font-medium transition-colors duration-200"
+        class="inline-flex gap-2 items-center font-medium transition-colors duration-200 text-slate-500 hover:text-indigo-500"
       >
         <Icon name="heroicons:arrow-left" class="w-5 h-5" />
         返回首页
       </NuxtLink>
 
       <div
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm bg-gradient-to-r from-indigo-500 to-violet-500 text-white"
+        class="inline-flex gap-2 items-center px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
       >
         <Icon name="heroicons:server" class="w-4 h-4" />
         Server API
@@ -19,160 +19,208 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center py-8 lg:py-16 mb-12">
-      <div class="text-center lg:text-left order-2 lg:order-1">
-        <span class="inline-block px-4 py-2 bg-indigo-50 text-indigo-600 rounded-full text-sm font-medium mb-6">
+    <section
+      class="grid gap-8 items-center py-8 mb-12 lg:grid-cols-2 lg:gap-16 lg:py-16"
+    >
+      <div class="order-2 text-center lg:text-left lg:order-1">
+        <span
+          class="inline-block px-4 py-2 mb-6 text-sm font-medium text-indigo-600 bg-indigo-50 rounded-full"
+        >
           Nuxt 3 Server
         </span>
-        <h1 class="text-4xl sm:text-5xl font-bold text-slate-800 leading-tight mb-6">
+        <h1
+          class="mb-6 text-4xl font-bold leading-tight sm:text-5xl text-slate-800"
+        >
           服务端 API 开发
         </h1>
-        <p class="text-lg text-slate-500 leading-relaxed">
+        <p class="text-lg leading-relaxed text-slate-500">
           学习如何在 Nuxt 3 中使用 server 目录定义 API
           接口，支持路由、参数和请求处理
         </p>
       </div>
-      <div class="flex justify-center order-1 lg:order-2">
-        <div class="w-48 h-48 sm:w-64 sm:h-64 bg-gradient-to-br from-indigo-500 to-violet-500 rounded-3xl flex items-center justify-center shadow-2xl shadow-indigo-500/25">
-          <Icon name="heroicons:cube" class="w-24 h-24 sm:w-32 sm:h-32 text-white" />
+      <div class="flex order-1 justify-center lg:order-2">
+        <div
+          class="flex justify-center items-center w-48 h-48 bg-gradient-to-br from-indigo-500 to-violet-500 rounded-3xl shadow-2xl sm:w-64 sm:h-64 shadow-indigo-500/25"
+        >
+          <Icon
+            name="heroicons:cube"
+            class="w-24 h-24 text-white sm:w-32 sm:h-32"
+          />
         </div>
       </div>
     </section>
 
     <!-- isLogin switch -->
-    <div class="flex flex-wrap items-center justify-center gap-4 p-6 bg-slate-50 border border-slate-200 rounded-xl mb-12">
-      <label class="inline-flex items-center gap-3 cursor-pointer">
+    <div
+      class="flex flex-wrap gap-4 justify-center items-center p-6 mb-12 rounded-xl border bg-slate-50 border-slate-200"
+    >
+      <label class="inline-flex gap-3 items-center cursor-pointer">
         <input
           type="checkbox"
           v-model="currentUser.isLogin"
           @change="handleLoginChange"
-          class="w-5 h-5 rounded border-slate-300 text-indigo-500 focus:ring-indigo-500"
+          class="w-5 h-5 text-indigo-500 rounded border-slate-300 focus:ring-indigo-500"
         />
         <span class="font-medium text-slate-700">模拟登录状态</span>
       </label>
-      <div class="flex items-center gap-2 px-4 py-2 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-700">
-        <Icon name="heroicons:information-circle" class="w-4 h-4 flex-shrink-0" />
+      <div
+        class="flex gap-2 items-center px-4 py-2 text-sm text-amber-700 bg-amber-50 rounded-lg border border-amber-200"
+      >
+        <Icon
+          name="heroicons:information-circle"
+          class="flex-shrink-0 w-4 h-4"
+        />
         <span>取消勾选可演示未登录状态，访问 API 将返回 401 错误</span>
       </div>
     </div>
 
     <!-- API Examples -->
     <section class="mb-16">
-      <h2 class="text-3xl font-bold text-slate-800 text-center mb-2">
+      <h2 class="mb-2 text-3xl font-bold text-center text-slate-800">
         API 接口示例
       </h2>
-      <p class="text-center text-slate-500 text-lg mb-10">
+      <p class="mb-10 text-lg text-center text-slate-500">
         点击下方按钮测试不同的 API 接口
       </p>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <!-- GET /api/test -->
-        <div class="group bg-white rounded-xl p-6 border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="px-3 py-1 bg-emerald-100 text-emerald-600 rounded-md text-xs font-bold uppercase">
+        <div
+          class="flex flex-col p-6 bg-white rounded-xl border transition-all duration-300 group border-slate-200 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="flex gap-3 items-center mb-4">
+            <span
+              class="px-3 py-1 text-xs font-bold text-emerald-600 uppercase bg-emerald-100 rounded-md"
+            >
               GET
             </span>
-            <code class="text-sm text-slate-500 font-mono">/api/test</code>
+            <code class="font-mono text-sm text-slate-500">/api/test</code>
           </div>
-          <p class="text-slate-500 text-sm mb-6 flex-1">简单的 GET 请求测试接口</p>
+          <p class="flex-1 mb-6 text-sm text-slate-500">
+            简单的 GET 请求测试接口
+          </p>
           <button
             @click="fetchTest"
             :disabled="loading"
-            class="w-full py-2.5 bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            class="py-2.5 w-full font-semibold text-white bg-gradient-to-r from-indigo-500 to-violet-500 rounded-lg transition-all duration-200 hover:from-indigo-600 hover:to-violet-600 disabled:opacity-70 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-lg"
           >
             {{ loading ? "请求中..." : "发送请求" }}
           </button>
           <div
             v-if="responses.test"
-            class="mt-4 p-4 bg-slate-800 rounded-lg overflow-auto max-h-40"
+            class="overflow-auto p-4 mt-4 max-h-40 rounded-lg bg-slate-800"
           >
-            <pre class="text-xs text-slate-200 font-mono whitespace-pre-wrap">{{ responses.test }}</pre>
+            <pre class="font-mono text-xs whitespace-pre-wrap text-slate-200">{{
+              responses.test
+            }}</pre>
           </div>
         </div>
 
         <!-- POST /api/test -->
-        <div class="group bg-white rounded-xl p-6 border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="px-3 py-1 bg-amber-100 text-amber-600 rounded-md text-xs font-bold uppercase">
+        <div
+          class="flex flex-col p-6 bg-white rounded-xl border transition-all duration-300 group border-slate-200 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="flex gap-3 items-center mb-4">
+            <span
+              class="px-3 py-1 text-xs font-bold text-amber-600 uppercase bg-amber-100 rounded-md"
+            >
               POST
             </span>
-            <code class="text-sm text-slate-500 font-mono">/api/test</code>
+            <code class="font-mono text-sm text-slate-500">/api/test</code>
           </div>
-          <p class="text-slate-500 text-sm mb-6 flex-1">POST 请求测试接口</p>
+          <p class="flex-1 mb-6 text-sm text-slate-500">POST 请求测试接口</p>
           <button
             @click="fetchPostTest"
             :disabled="loading"
-            class="w-full py-2.5 bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            class="py-2.5 w-full font-semibold text-white bg-gradient-to-r from-indigo-500 to-violet-500 rounded-lg transition-all duration-200 hover:from-indigo-600 hover:to-violet-600 disabled:opacity-70 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-lg"
           >
             {{ loading ? "请求中..." : "发送请求" }}
           </button>
           <div
             v-if="responses.post"
-            class="mt-4 p-4 bg-slate-800 rounded-lg overflow-auto max-h-40"
+            class="overflow-auto p-4 mt-4 max-h-40 rounded-lg bg-slate-800"
           >
-            <pre class="text-xs text-slate-200 font-mono whitespace-pre-wrap">{{ responses.post }}</pre>
+            <pre class="font-mono text-xs whitespace-pre-wrap text-slate-200">{{
+              responses.post
+            }}</pre>
           </div>
         </div>
 
         <!-- GET /api/users/:id -->
-        <div class="group bg-white rounded-xl p-6 border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="px-3 py-1 bg-emerald-100 text-emerald-600 rounded-md text-xs font-bold uppercase">
+        <div
+          class="flex flex-col p-6 bg-white rounded-xl border transition-all duration-300 group border-slate-200 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="flex gap-3 items-center mb-4">
+            <span
+              class="px-3 py-1 text-xs font-bold text-emerald-600 uppercase bg-emerald-100 rounded-md"
+            >
               GET
             </span>
-            <code class="text-sm text-slate-500 font-mono">/api/users/:id</code>
+            <code class="font-mono text-sm text-slate-500">/api/users/:id</code>
           </div>
-          <p class="text-slate-500 text-sm mb-4">动态路由参数和查询参数</p>
-          <div class="space-y-2 mb-4">
+          <p class="mb-4 text-sm text-slate-500">动态路由参数和查询参数</p>
+          <div class="mb-4 space-y-2">
             <input
               v-model="userId"
               type="text"
               placeholder="用户 ID"
-              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              class="px-3 py-2 w-full text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             />
             <input
               v-model="userQuery"
               type="text"
               placeholder="查询参数 (如: name=张三)"
-              class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              class="px-3 py-2 w-full text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             />
           </div>
           <button
             @click="fetchUser"
             :disabled="loading"
-            class="w-full py-2.5 bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            class="py-2.5 w-full font-semibold text-white bg-gradient-to-r from-indigo-500 to-violet-500 rounded-lg transition-all duration-200 hover:from-indigo-600 hover:to-violet-600 disabled:opacity-70 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-lg"
           >
             {{ loading ? "请求中..." : "发送请求" }}
           </button>
           <div
             v-if="responses.user"
-            class="mt-4 p-4 bg-slate-800 rounded-lg overflow-auto max-h-40"
+            class="overflow-auto p-4 mt-4 max-h-40 rounded-lg bg-slate-800"
           >
-            <pre class="text-xs text-slate-200 font-mono whitespace-pre-wrap">{{ responses.user }}</pre>
+            <pre class="font-mono text-xs whitespace-pre-wrap text-slate-200">{{
+              responses.user
+            }}</pre>
           </div>
         </div>
 
         <!-- Post /api/test?name=张三 -->
-        <div class="group bg-white rounded-xl p-6 border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col sm:col-span-2 lg:col-span-1">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="px-3 py-1 bg-amber-100 text-amber-600 rounded-md text-xs font-bold uppercase">
+        <div
+          class="flex flex-col p-6 bg-white rounded-xl border transition-all duration-300 group border-slate-200 hover:-translate-y-1 hover:shadow-xl sm:col-span-2 lg:col-span-1"
+        >
+          <div class="flex gap-3 items-center mb-4">
+            <span
+              class="px-3 py-1 text-xs font-bold text-amber-600 uppercase bg-amber-100 rounded-md"
+            >
               POST
             </span>
-            <code class="text-sm text-slate-500 font-mono">/api/test?name=张三</code>
+            <code class="font-mono text-sm text-slate-500"
+              >/api/test?name=张三</code
+            >
           </div>
-          <p class="text-slate-500 text-sm mb-6 flex-1">POST接口，使用readBody读取请求体</p>
+          <p class="flex-1 mb-6 text-sm text-slate-500">
+            POST接口，使用readBody读取请求体
+          </p>
           <button
             @click="fetchPostTestName"
             :disabled="loading"
-            class="w-full py-2.5 bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            class="py-2.5 w-full font-semibold text-white bg-gradient-to-r from-indigo-500 to-violet-500 rounded-lg transition-all duration-200 hover:from-indigo-600 hover:to-violet-600 disabled:opacity-70 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-lg"
           >
             {{ loading ? "请求中..." : "发送请求" }}
           </button>
           <div
             v-if="responses.id"
-            class="mt-4 p-4 bg-slate-800 rounded-lg overflow-auto max-h-40"
+            class="overflow-auto p-4 mt-4 max-h-40 rounded-lg bg-slate-800"
           >
-            <pre class="text-xs text-slate-200 font-mono whitespace-pre-wrap">{{ responses.id }}</pre>
+            <pre class="font-mono text-xs whitespace-pre-wrap text-slate-200">{{
+              responses.id
+            }}</pre>
           </div>
         </div>
       </div>
@@ -180,22 +228,24 @@
 
     <!-- Knowledge Points -->
     <section>
-      <h2 class="text-3xl font-bold text-slate-800 text-center mb-10">
+      <h2 class="mb-10 text-3xl font-bold text-center text-slate-800">
         知识点
       </h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <div
           v-for="(item, idx) in knowledgePoints"
           :key="idx"
-          class="group bg-white rounded-xl p-6 border border-slate-200 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          class="p-6 text-center bg-white rounded-xl border transition-all duration-300 group border-slate-200 hover:-translate-y-1 hover:shadow-xl"
         >
-          <div class="w-14 h-14 bg-indigo-50 rounded-xl flex items-center justify-center mx-auto mb-4 group-hover:bg-indigo-100 transition-colors">
+          <div
+            class="flex justify-center items-center mx-auto mb-4 w-14 h-14 bg-indigo-50 rounded-xl transition-colors group-hover:bg-indigo-100"
+          >
             <Icon :name="item.icon" class="w-7 h-7 text-indigo-500" />
           </div>
-          <h3 class="text-base font-semibold text-slate-800 mb-2">
+          <h3 class="mb-2 text-base font-semibold text-slate-800">
             {{ item.title }}
           </h3>
-          <p class="text-sm text-slate-500 leading-relaxed">
+          <p class="text-sm leading-relaxed text-slate-500">
             {{ item.desc }}
           </p>
         </div>
@@ -220,9 +270,9 @@ useHead({
   ],
 });
 
-console.log("apiKey:", useRuntimeConfig().apiKey);
-console.log("apiBase", useRuntimeConfig().public.apiBase);
-console.log("theme", useAppConfig().theme);
+// console.log("apiKey:", useRuntimeConfig().apiKey);
+// console.log("apiBase", useRuntimeConfig().public.apiBase);
+// console.log("theme", useAppConfig().theme);
 
 const currentUser = useCurrentUser();
 const loading = ref(false);

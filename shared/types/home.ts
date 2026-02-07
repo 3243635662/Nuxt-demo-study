@@ -4,7 +4,7 @@
 export interface LinkItemType {
   to: string;
   text: string;
-  show?: boolean; // 是否显示的条件
+  show: boolean; // 是否显示的条件
 }
 
 /** 模块卡片数据 */

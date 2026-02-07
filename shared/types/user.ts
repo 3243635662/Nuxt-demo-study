@@ -4,9 +4,8 @@ import type { User } from "@prisma/client";
 export type UserWithoutPasswordType = Omit<User, "password">;
 
 export interface userProps {
-  id: number;
+  userId: number;
   username: string;
-  password: string;
   email: string;
   isLogin: boolean;
 }

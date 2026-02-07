@@ -47,17 +47,14 @@ export default defineOptionalAuthHandler(
     // 生成 JWT Token
     const config = useRuntimeConfig();
     const token = jwt.sign(
-      { userId: userWithPassword.id, username: userWithPassword.username },
+      {
+        userId: userWithPassword.id,
+        username: userWithPassword.username,
+        email: userWithPassword.email,
+      },
       config.jwt.secret,
       { expiresIn: config.jwt.expiresIn },
     );
-
-    // 使用 Nitro 内置的 unstorage 存储用户信息（可选）
-    const currentUser = {
-      username: userWithPassword.username,
-      userId: userWithPassword.id,
-    };
-    await useStorage().setItem(`user:${userWithPassword.id}`, currentUser);
 
     setCookie(event, "token", token, {
       maxAge: config.jwt.expiresIn,

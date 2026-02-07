@@ -137,21 +137,18 @@ const onFormSubmit = handleSubmit(async (values: LoginFormType) => {
     });
 
     // 检查服务端返回的错误
-    if (res.message && res.message !== "登录成功") {
+    if (res.statusCode !== 200) {
       alert(res.message);
       return;
     }
 
     // 登录成功
     currentUser.value.username = values.username;
-    currentUser.value.password = values.password;
     currentUser.value.isLogin = true;
+    currentUser.value.email = values.email;
 
-    const userNameCookie = useCookie("userName", { maxAge: 60 * 60 * 24 * 7 });
-    userNameCookie.value = values.username;
-
-    alert(`登录成功！欢迎 ${values.username}`);
     await router.push("/");
+    alert(`登录成功！欢迎 ${values.username}`);
   } catch (error: any) {
     alert(error?.data?.message || error?.message || "登录失败，请重试");
   }
