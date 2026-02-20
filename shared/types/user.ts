@@ -13,9 +13,24 @@ export interface userProps {
 export interface registerResponseType {
   username: string;
   email: string;
+  role: string;
 }
 
 export interface loginResponseType {
   user: UserWithoutPasswordType;
   // token: string;
+}
+
+export interface userListResponseType {
+  userList: UserWithoutPasswordType[];
+  total: number;
+  currentPage: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export interface userListQueryType {
+  currentPage: number;
+  pageSize: number;
+  username?: string;
 }

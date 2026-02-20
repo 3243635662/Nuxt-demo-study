@@ -81,6 +81,14 @@ export const useHomeModuleCardData = () => {
       iconColorClass: "text-red-500 bg-red-50",
       links: [{ to: "/server-demo/redis", text: "查看详情", show: true }],
     },
+    {
+      icon: "eos-icons:background-tasks",
+      title: "后台",
+      description:
+        "NuxtUI组件库搭建的一个简单的后台管理系统,主要是作为一个练习",
+      iconColorClass: "text-yellow-500 bg-yellow-50",
+      links: [{ to: "/NuxtUIBack", text: "查看详情", show: true }],
+    },
   ]);
 
   return {

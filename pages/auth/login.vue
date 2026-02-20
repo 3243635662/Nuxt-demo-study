@@ -114,7 +114,15 @@
 import { useForm } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import { loginSchema, type LoginFormType } from "@/validators/user";
-
+useHead({
+  title: "用户登录",
+  meta: [
+    {
+      name: "description",
+      content: "一个简单的Nuxt示例的登录演示",
+    },
+  ],
+});
 const currentUser = useCurrentUser();
 const router = useRouter();
 

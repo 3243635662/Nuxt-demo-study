@@ -110,7 +110,9 @@
           class="flex flex-col p-6 rounded-xl border border-transparent transition-all duration-200 bg-slate-50 hover:bg-white hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/15"
         >
           <span class="mb-1 font-semibold text-slate-800">GitHub 仓库</span>
-          <span class="text-sm text-slate-500">查看源码和贡献指南</span>
+          <span class="text-sm text-slate-500"
+            >诚邀你查看官方指南以及参与贡献</span
+          >
         </a>
       </div>
     </section>

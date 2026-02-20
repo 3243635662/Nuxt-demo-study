@@ -5,15 +5,9 @@ import { apiResponseType } from "~/shared/types/error";
 import { registerResponseType } from "~/shared/types/user";
 export default defineOptionalAuthHandler(
   async (event): Promise<apiResponseType<registerResponseType>> => {
-    const res = await runValidate(
-      registerSchema,
-      event,
-      400,
-      "注册失败",
-      readBody(event),
-    );
-
-    const { username, password, email } = res.data;
+    const body = await readBody(event);
+    const res = await runValidate(registerSchema, event, 400, "注册失败", body);
+    const { username, password, email, role } = res.data;
     if (await prisma.user.findUnique({ where: { username } })) {
       throw createError({
         statusCode: 409,
@@ -36,6 +30,7 @@ export default defineOptionalAuthHandler(
           username,
           password: encryptionPassword,
           email,
+          role,
         },
       });
       return {
@@ -45,6 +40,7 @@ export default defineOptionalAuthHandler(
         data: {
           username,
           email,
+          role: role || "user",
         },
       };
     }

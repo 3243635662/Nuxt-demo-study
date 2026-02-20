@@ -14,7 +14,7 @@ export default defineNuxtPlugin(async () => {
       }
 
       // 解构排除 _meta 字段
-      const { _meta, ...userData } = data.value as any;
+      const { _meta, ...userData } = data.value;
 
       currentUser.value = {
         ...userData,

@@ -87,10 +87,15 @@
 import { useForm } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import { registerSchema, type RegisterFormType } from "@/validators/user";
-import type { apiErrorType } from "~/shared/types/error";
 
 const { handleSubmit, isSubmitting } = useForm<RegisterFormType>({
   validationSchema: toTypedSchema(registerSchema),
+  initialValues: {
+    username: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  },
 });
 
 const onSubmit = handleSubmit(async (values) => {

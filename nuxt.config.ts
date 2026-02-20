@@ -1,7 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
-  modules: ["@nuxt/icon", "@nuxtjs/tailwindcss", "@vee-validate/nuxt"],
+  modules: [
+    "@nuxt/icon",
+    "@nuxtjs/tailwindcss",
+    "@nuxt/ui",
+    "@vee-validate/nuxt",
+  ],
   devtools: {
     enabled: true,
 
@@ -10,7 +15,7 @@ export default defineNuxtConfig({
     },
   },
   // css属性主要是添加一些全局样式
-  // css: ["@/assets/style.css"],
+  // css: ["@/assets/css/main.css"],
   // app属性主要是添加一些全局配置 比如head标签设置title可以将标签页的title设置为Nuxt3_demo1
   // 同时添加一个link标签引入字体，第三方CSS
   app: {

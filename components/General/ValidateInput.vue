@@ -1,50 +1,43 @@
 <!-- 封装的一个表单输入框组件，以便更方便地创建各种表单 -->
 <template>
-  <div>
-    <label :for="name" class="block mb-2 font-medium text-slate-700">{{
-      text
-    }}</label>
-
-    <div class="relative">
-      <Icon
-        :name="icon"
-        class="absolute left-4 top-1/2 w-5 h-5 -translate-y-1/2 text-slate-400"
-      />
-      <input
-        v-model="value"
-        :id="name"
-        :type="inputType"
-        :name="name"
-        :placeholder="placeholder"
-        v-bind="fieldProps"
-        class="py-3 pr-12 pl-12 w-full text-base truncate rounded-lg border transition-all duration-200 border-slate-300 focus:outline-none focus:border-blue-500 focus:ring-3 focus:ring-blue-500/10 placeholder:text-slate-400"
-        :class="{
-          'border-red-500 focus:border-red-500 focus:ring-red-500/10':
-            errorMessage,
-        }"
-      />
-      <button
-        v-if="showClear"
-        type="button"
-        @click="value = ''"
-        class="absolute right-4 top-1/2 w-5 h-5 -translate-y-1/2 text-slate-400"
-      >
-        <Icon name="heroicons:x-circle" />
-      </button>
-      <button
-        v-if="showToggle"
-        type="button"
-        @click="togglePassword"
-        class="absolute right-4 top-1/2 w-5 h-5 -translate-y-1/2 text-slate-400"
-      >
-        <Icon :name="showPassword ? 'heroicons:eye-slash' : 'heroicons:eye'" />
-      </button>
-    </div>
-    <!-- 错误提示 -->
-    <p v-if="errorMessage" class="mt-2 text-sm text-red-500">
-      {{ errorMessage }}
-    </p>
-  </div>
+  <UFormGroup :label="text" :name="name" :error="errorMessage">
+    <UInput
+      v-model="value"
+      :id="name"
+      :type="inputType"
+      :name="name"
+      :placeholder="placeholder"
+      :icon="icon"
+      :ui="{
+        icon: {
+          trailing: {
+            pointer: '',
+          },
+        },
+      }"
+      v-bind="fieldProps"
+      class="w-full"
+    >
+      <template #trailing>
+        <UButton
+          v-show="showClear"
+          color="gray"
+          variant="link"
+          :padded="false"
+          icon="i-heroicons-x-circle"
+          @click="value = ''"
+        />
+        <UButton
+          v-show="showToggle"
+          color="gray"
+          variant="link"
+          :padded="false"
+          :icon="showPassword ? 'i-heroicons-eye-slash' : 'i-heroicons-eye'"
+          @click="togglePassword"
+        />
+      </template>
+    </UInput>
+  </UFormGroup>
 </template>
 
 <script setup lang="ts">
@@ -60,10 +53,11 @@ interface ValidateInputProps {
 }
 
 const props = withDefaults(defineProps<ValidateInputProps>(), {
+  name: "input",
   text: "输入框",
   placeholder: "请输入内容",
   type: "text",
-  icon: "material-symbols:input",
+  icon: "i-material-symbols-input",
 });
 
 // 交互状态管理
@@ -79,7 +73,7 @@ const inputType = computed(() => {
   return props.type;
 });
 
-// 是否显示清除按钮（非密码类型）
+// 是否显示清除按钮（非密码类型且有值时）
 const showClear = computed(() => {
   return props.type !== "password" && value.value;
 });
@@ -93,10 +87,14 @@ const showToggle = computed(() => {
 const togglePassword = () => {
   showPassword.value = !showPassword.value;
 };
+
 // 使用 useField 连接父组件的 useForm
-const { value, errorMessage, handleChange, handleBlur } = useField(props.name, {
-  validateOnValueUpdate: true,
-});
+const { value, errorMessage, handleChange, handleBlur } = useField<string>(
+  props.name,
+  {
+    validateOnValueUpdate: true,
+  },
+);
 
 // 组合 fieldProps 传递给 input
 const fieldProps = computed(() => ({

@@ -1,5 +1,5 @@
 import { loginSchema } from "~/validators/user";
-import { prisma } from "@/server/utils/prisma";
+// import { prisma } from "@/server/utils/prisma";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { apiResponseType } from "~/shared/types/error";
@@ -19,6 +19,8 @@ export default defineOptionalAuthHandler(
     // 查找用户（包含密码用于验证）
     const userWithPassword = await prisma.user.findUnique({
       where: { username },
+      // 因为在schema.prisma中设置了全局隐藏password，所以这里需要显式请求password
+      omit: { password: false },
     });
     if (!userWithPassword) {
       throw createError({
@@ -42,7 +44,7 @@ export default defineOptionalAuthHandler(
     }
 
     // 构造返回的用户对象（排除 password）
-    const { password: _, ...userWithoutPassword } = userWithPassword;
+    const { password: _, ...user } = userWithPassword;
 
     // 生成 JWT Token
     const config = useRuntimeConfig();
@@ -64,7 +66,7 @@ export default defineOptionalAuthHandler(
       statusMessage: "登录成功",
       message: "用户登录成功",
       data: {
-        user: userWithoutPassword,
+        user,
       },
     };
   },

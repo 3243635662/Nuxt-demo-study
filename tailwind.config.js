@@ -7,6 +7,7 @@ module.exports = {
     "./plugins/**/*.{js,ts}",
     "./app.vue",
     "./error.vue",
+    "./node_modules/@nuxt/ui/dist/**/*.{js,vue,ts}",
   ],
   theme: {
     extend: {},

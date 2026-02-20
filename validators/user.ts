@@ -35,9 +35,14 @@ export const registerSchema = z
       .max(20, { message: "确认密码最多20个字符" })
       .regex(/[a-zA-Z]/, { message: "确认密码必须包含字母" }),
     email: z.email({ message: "请输入正确的邮箱格式" }),
+    role: z.string().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "两次输入的密码不一致",
-    path: ["confirmPassword"], // path表示错误添加到confirmPassword字段
+    path: ["confirmPassword"],
   });
 export type RegisterFormType = z.infer<typeof registerSchema>;
+
+// 管理后台创建用户 Schema（role 必填）
+export const adminCreateUserSchema = registerSchema.required({ role: true });
+export type AdminCreateUserFormType = z.infer<typeof adminCreateUserSchema>;
