@@ -32,30 +32,15 @@
       >
     </div>
 
-    <div class="text-center text-gray-500" v-if="pending">加载中...</div>
     <!-- 数据表格 -->
     <UTable
-      v-else
       :rows="userList"
       :columns="columns"
+      v-model:sort="tableSort"
+      :loading="pending"
+      sort-mode="manual"
       class="rounded-lg border"
     >
-      <template #actions-data="{ row }">
-        <div class="flex gap-2 items-center">
-          <UButton
-            color="blue"
-            variant="ghost"
-            size="xs"
-            icon="i-heroicons-pencil-square"
-          />
-          <UButton
-            color="red"
-            variant="ghost"
-            size="xs"
-            icon="i-heroicons-trash"
-          />
-        </div>
-      </template>
     </UTable>
 
     <!-- 分页 -->
@@ -67,91 +52,89 @@
         :total="total"
         :ui="{
           wrapper: 'flex items-center gap-1',
-          base: 'min-w-[32px] h-[32px] flex items-center justify-center text-sm rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-green-600',
+          base: 'min-w-[32px] h-[32px] flex items-center justify-center text-sm rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100',
           rounded: 'rounded-lg',
         }"
       />
     </div>
   </div>
-  <div>
-    <UModal v-model="isModalOpen">
-      <UCard
-        :ui="{
-          ring: '',
-          divide: 'divide-y divide-gray-100 dark:divide-gray-800',
-        }"
-      >
-        <template #header>
-          <h3 class="text-lg font-bold text-center">创建新用户</h3>
-        </template>
+  <UModal v-model="isModalOpen">
+    <UCard
+      :ui="{
+        ring: '',
+        divide: 'divide-y divide-gray-100 dark:divide-gray-800',
+      }"
+    >
+      <template #header>
+        <h3 class="text-lg font-bold text-center">创建新用户</h3>
+      </template>
 
-        <form @submit="onSubmit" class="mb-8 space-y-6">
-          <!-- 用户名 -->
-          <GeneralValidateInput
-            name="username"
-            text="用户名"
-            placeholder="请输入用户名"
-            icon="heroicons:user"
-            type="text"
+      <form @submit="onSubmit" class="mb-8 space-y-6">
+        <!-- 用户名 -->
+        <GeneralValidateInput
+          name="username"
+          text="用户名"
+          placeholder="请输入用户名"
+          icon="heroicons:user"
+          type="text"
+        />
+
+        <!-- 邮箱 -->
+        <GeneralValidateInput
+          name="email"
+          text="邮箱"
+          placeholder="请输入邮箱"
+          icon="heroicons:envelope"
+          type="email"
+        />
+
+        <!-- 密码 -->
+        <GeneralValidateInput
+          name="password"
+          text="密码"
+          placeholder="请输入密码"
+          icon="heroicons:lock-closed"
+          type="password"
+        />
+
+        <!-- 确认密码 -->
+        <GeneralValidateInput
+          name="confirmPassword"
+          text="确认密码"
+          placeholder="请确认密码"
+          icon="heroicons:lock-closed"
+          type="password"
+        />
+
+        <!-- 角色 -->
+        <USelect
+          v-model="role"
+          :options="roleItems"
+          placeholder="请选择角色"
+          option-attribute="name"
+          select-class="appearance-none"
+          icon="heroicons:user-group"
+        />
+
+        <button
+          type="submit"
+          :disabled="isSubmitting"
+          class="inline-flex gap-2 justify-center items-center px-6 py-3.5 w-full font-semibold text-white bg-gradient-to-r from-blue-500 to-green-500 rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/30 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+        >
+          <Icon
+            v-if="isSubmitting"
+            name="heroicons:arrow-path"
+            class="w-5 h-5 animate-spin"
           />
+          {{ isSubmitting ? "注册中..." : "注册" }}
+        </button>
+      </form>
 
-          <!-- 邮箱 -->
-          <GeneralValidateInput
-            name="email"
-            text="邮箱"
-            placeholder="请输入邮箱"
-            icon="heroicons:envelope"
-            type="email"
-          />
-
-          <!-- 密码 -->
-          <GeneralValidateInput
-            name="password"
-            text="密码"
-            placeholder="请输入密码"
-            icon="heroicons:lock-closed"
-            type="password"
-          />
-
-          <!-- 确认密码 -->
-          <GeneralValidateInput
-            name="confirmPassword"
-            text="确认密码"
-            placeholder="请确认密码"
-            icon="heroicons:lock-closed"
-            type="password"
-          />
-
-          <!-- 角色 -->
-          <USelect
-            v-model="role"
-            :options="roleItems"
-            placeholder="请选择角色"
-            option-attribute="name"
-            select-class="appearance-none"
-            icon="heroicons:user-group"
-          />
-
-          <button
-            type="submit"
-            :disabled="isSubmitting"
-            class="inline-flex gap-2 justify-center items-center px-6 py-3.5 w-full font-semibold text-white bg-gradient-to-r from-blue-500 to-green-500 rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/30 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
-          >
-            <Icon
-              v-if="isSubmitting"
-              name="heroicons:arrow-path"
-              class="w-5 h-5 animate-spin"
-            />
-            {{ isSubmitting ? "注册中..." : "注册" }}
-          </button>
-        </form>
-
-        <template #footer>
-          <Placeholder class="h-8" />
-        </template>
-      </UCard>
-    </UModal>
-  </div>
+      <template #footer>
+        <Placeholder class="h-8" />
+      </template>
+    </UCard>
+  </UModal>
 </template>
 
 <script setup lang="ts">
@@ -164,6 +147,7 @@ import {
   type AdminCreateUserFormType,
   adminCreateUserSchema,
 } from "~/validators/user";
+import type { tableSortType } from "~/shared/types/background";
 // 指定使用 admin 布局
 definePageMeta({
   layout: "admin",
@@ -177,7 +161,6 @@ useHead({
     },
   ],
 });
-const role = ref("user");
 const roleItems = [
   { name: "普通用户", value: "user" },
   { name: "超级用户", value: "super" },
@@ -186,22 +169,32 @@ const roleItems = [
 const isModalOpen = ref(false);
 
 // 使用 vee-validate + zod 的 useForm
-const { handleSubmit, isSubmitting } = useForm<AdminCreateUserFormType>({
-  validationSchema: toTypedSchema(adminCreateUserSchema),
-  initialValues: {
-    username: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    role: role.value,
-  },
+const { handleSubmit, isSubmitting, setFieldValue, values } =
+  useForm<AdminCreateUserFormType>({
+    validationSchema: toTypedSchema(adminCreateUserSchema),
+    initialValues: {
+      username: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      role: "user",
+    },
+  });
+
+// role 与表单值双向绑定
+const role = computed({
+  get: () => values.role,
+  set: (val) => setFieldValue("role", val),
 });
 
 // 搜索和分页状态
 const searchQuery = ref("");
 const currentPage = ref(1);
-const pageSize = ref(10);
-
+const pageSize = ref(5);
+const tableSort = ref<tableSortType>({
+  column: "createdAt",
+  direction: "desc",
+});
 // 获取用户列表
 const {
   data,
@@ -213,16 +206,17 @@ const {
     currentPage: currentPage.value,
     pageSize: pageSize.value,
     username: searchQuery.value || undefined,
+    orderBy: tableSort.value.column || undefined,
+    order: tableSort.value.direction || undefined,
   })),
   watch: [currentPage, pageSize, searchQuery],
 });
-const onSubmit = handleSubmit(async (values) => {
+
+const onSubmit = handleSubmit(async (formValues) => {
   try {
     const res = await $fetch("/api/user/register", {
       method: "POST",
-      body: {
-        ...values,
-      },
+      body: formValues,
     });
     alert(res.message);
     isModalOpen.value = false;
@@ -247,15 +241,14 @@ const userList = computed(
 );
 
 const total = computed(() => data.value?.data?.total ?? 0);
-const totalPages = computed(() => data.value?.data?.totalPages ?? 1);
 
 const columns = [
-  { key: "id", label: "用户ID" },
+  { key: "id", label: "用户ID", sortable: true },
   { key: "username", label: "用户名" },
   { key: "email", label: "邮箱" },
   { key: "role", label: "角色" },
-  { key: "createdAt", label: "创建时间" },
-  { key: "updatedAt", label: "更新时间" },
+  { key: "createdAt", label: "创建时间", sortable: true },
+  { key: "updatedAt", label: "更新时间", sortable: true },
 ];
 
 // 搜索功能

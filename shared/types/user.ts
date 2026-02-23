@@ -33,4 +33,6 @@ export interface userListQueryType {
   currentPage: number;
   pageSize: number;
   username?: string;
+  orderBy?: string;
+  order: "asc" | "desc";
 }

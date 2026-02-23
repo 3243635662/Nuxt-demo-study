@@ -8,6 +8,8 @@ export default defineOptionalAuthHandler(
     const body = await readBody(event);
     const res = await runValidate(registerSchema, event, 400, "注册失败", body);
     const { username, password, email, role } = res.data;
+    console.log(role);
+
     if (await prisma.user.findUnique({ where: { username } })) {
       throw createError({
         statusCode: 409,

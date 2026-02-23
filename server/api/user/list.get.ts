@@ -3,7 +3,7 @@ import { userListQueryType, userListResponseType } from "~/shared/types/user";
 
 export default defineAuthResponseHandler(
   async (event): Promise<apiResponseType<userListResponseType>> => {
-    const { currentPage, pageSize, username } = getQuery(
+    const { currentPage, pageSize, username, orderBy, order } = getQuery(
       event,
     ) as userListQueryType;
 
@@ -25,6 +25,9 @@ export default defineAuthResponseHandler(
         where,
         skip,
         take: size,
+        orderBy: {
+          [orderBy || "createdAt"]: order || "desc",
+        },
         omit: {
           password: true,
         },

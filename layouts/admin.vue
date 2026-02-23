@@ -38,7 +38,7 @@ const links = [
       to: "/NuxtUIBack/data",
     },
     {
-      label: "用户管理",
+      label: "业务管理",
       icon: "i-heroicons-command-line",
       to: "/NuxtUIBack/user",
     },

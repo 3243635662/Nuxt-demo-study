@@ -15,7 +15,7 @@
           },
         },
       }"
-      v-bind="fieldProps"
+      v-bind="fieldAttrs"
       class="w-full"
     >
       <template #trailing>
@@ -89,15 +89,17 @@ const togglePassword = () => {
 };
 
 // 使用 useField 连接父组件的 useForm
-const { value, errorMessage, handleChange, handleBlur } = useField<string>(
-  props.name,
-  {
-    validateOnValueUpdate: true,
-  },
-);
+const {
+  value,
+  errorMessage,
+  handleChange,
+  handleBlur,
+} = useField<string>(props.name, {
+  validateOnValueUpdate: true,
+});
 
-// 组合 fieldProps 传递给 input
-const fieldProps = computed(() => ({
+// 组合传递给 input 的事件处理
+const fieldAttrs = computed(() => ({
   onBlur: handleBlur,
   onChange: handleChange,
 }));
