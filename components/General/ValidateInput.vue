@@ -1,43 +1,41 @@
 <!-- 封装的一个表单输入框组件，以便更方便地创建各种表单 -->
 <template>
-  <UFormGroup :label="text" :name="name" :error="errorMessage">
-    <UInput
-      v-model="value"
-      :id="name"
-      :type="inputType"
-      :name="name"
-      :placeholder="placeholder"
-      :icon="icon"
-      :ui="{
-        icon: {
-          trailing: {
-            pointer: '',
-          },
+  <UInput
+    v-model="value"
+    :id="name"
+    :type="inputType"
+    :name="name"
+    :placeholder="placeholder"
+    :icon="icon"
+    :ui="{
+      icon: {
+        trailing: {
+          pointer: '',
         },
-      }"
-      v-bind="fieldAttrs"
-      class="w-full"
-    >
-      <template #trailing>
-        <UButton
-          v-show="showClear"
-          color="gray"
-          variant="link"
-          :padded="false"
-          icon="i-heroicons-x-circle"
-          @click="value = ''"
-        />
-        <UButton
-          v-show="showToggle"
-          color="gray"
-          variant="link"
-          :padded="false"
-          :icon="showPassword ? 'i-heroicons-eye-slash' : 'i-heroicons-eye'"
-          @click="togglePassword"
-        />
-      </template>
-    </UInput>
-  </UFormGroup>
+      },
+    }"
+    v-bind="fieldAttrs"
+    class="w-full"
+  >
+    <template #trailing>
+      <UButton
+        v-show="showClear"
+        color="gray"
+        variant="link"
+        :padded="false"
+        icon="i-heroicons-x-circle"
+        @click="value = ''"
+      />
+      <UButton
+        v-show="showToggle"
+        color="gray"
+        variant="link"
+        :padded="false"
+        :icon="showPassword ? 'i-heroicons-eye-slash' : 'i-heroicons-eye'"
+        @click="togglePassword"
+      />
+    </template>
+  </UInput>
 </template>
 
 <script setup lang="ts">
@@ -89,18 +87,20 @@ const togglePassword = () => {
 };
 
 // 使用 useField 连接父组件的 useForm
-const {
-  value,
-  errorMessage,
-  handleChange,
-  handleBlur,
-} = useField<string>(props.name, {
-  validateOnValueUpdate: true,
-});
+const { value, errorMessage, handleChange, handleBlur } = useField<string>(
+  props.name,
+  {
+    validateOnValueUpdate: true,
+  },
+);
 
 // 组合传递给 input 的事件处理
 const fieldAttrs = computed(() => ({
   onBlur: handleBlur,
   onChange: handleChange,
 }));
+
+defineExpose({
+  errorMessage,
+});
 </script>

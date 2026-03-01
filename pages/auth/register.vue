@@ -88,6 +88,8 @@ import { useForm } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import { registerSchema, type RegisterFormType } from "@/validators/user";
 
+const toast = useToast();
+
 const { handleSubmit, isSubmitting } = useForm<RegisterFormType>({
   validationSchema: toTypedSchema(registerSchema),
   initialValues: {
@@ -104,18 +106,21 @@ const onSubmit = handleSubmit(async (values) => {
       method: "POST",
       body: values,
     });
-    alert(res.message); // 显示成功消息
+    toast.add({
+      icon: "i-heroicons-check-badge",
+      title: "成功！",
+      description: res.message,
+      color: "primary",
+    });
   } catch (error: any) {
     // 1. 提取错误信息（Nuxt的$fetch会将服务端错误包装在error.data中）
     const errorMessage = error.data?.message || "注册失败，请稍后重试";
 
-    alert(errorMessage);
-
-    // 3. 详细调试信息（开发环境用）
-    console.error("注册错误详情:", {
-      statusCode: error.status,
-      message: error.data?.message,
-      field: error.data?.field, // 服务端返回的具体错误字段
+    toast.add({
+      icon: "i-heroicons-exclamation-circle",
+      title: "错误！",
+      description: errorMessage,
+      color: "red",
     });
   }
 });

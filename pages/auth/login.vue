@@ -33,47 +33,35 @@
       </div>
 
       <form @submit="onFormSubmit" class="mb-8 space-y-6">
-        <!-- 用户名 -->
-        <GeneralValidateInput
-          name="username"
-          text="用户名"
-          placeholder="请输入用户名"
-          icon="heroicons:user"
-          type="text"
-        />
-
-        <!-- 邮箱 -->
-        <GeneralValidateInput
-          name="email"
-          text="邮箱"
-          placeholder="请输入邮箱"
-          icon="heroicons:envelope"
-          type="email"
-        />
-
-        <!-- 密码 -->
-        <GeneralValidateInput
-          name="password"
-          text="密码"
-          placeholder="请输入密码"
-          icon="heroicons:lock-closed"
-          type="password"
-        />
-
-        <button
-          type="submit"
-          :disabled="isSubmitting"
-          class="inline-flex gap-2 justify-center items-center px-6 py-3.5 w-full font-semibold text-white bg-gradient-to-r from-blue-500 to-violet-500 rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/30 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+        <!-- 动态渲染表单字段 -->
+        <UFormGroup
+          v-for="field in loginFields"
+          :key="field.name"
+          :label="field.label"
+          :name="field.name"
+          :error="errors[field.name]"
         >
-          <Icon
-            v-if="isSubmitting"
-            name="heroicons:arrow-path"
-            class="w-5 h-5 animate-spin"
-          />
-          {{ isSubmitting ? "登录中..." : "登录" }}
-        </button>
-      </form>
+          <component :is="field.as" :name="field.name" v-bind="field.props" />
+        </UFormGroup>
 
+        <UFormGroup>
+          <GeneralLoadingButton
+            :is-loading="isSubmitting"
+            text="登录"
+            loading-text="登录中..."
+            color="blue"
+          />
+        </UFormGroup>
+      </form>
+      <div class="pb-2 text-sm text-center text-slate-500">
+        还没有账号？
+        <NuxtLink
+          to="/auth/register"
+          class="font-medium text-blue-500 transition-colors duration-200 hover:text-blue-600"
+        >
+          去注册
+        </NuxtLink>
+      </div>
       <!-- Demo Info -->
       <div class="p-4 rounded-xl border bg-slate-50 border-slate-200">
         <div class="flex gap-2 items-center mb-3 font-semibold text-blue-500">
@@ -111,6 +99,10 @@
 </template>
 
 <script setup lang="ts">
+import type { FieldConfig } from "~/shared/types/form";
+// 显式导入组件，供动态组件使用
+import GeneralValidateInput from "@/components/General/ValidateInput.vue";
+// 对登录表单进行一个动态表单的重构，使用 vee-validate + zod 进行表单验证
 import { useForm } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import { loginSchema, type LoginFormType } from "@/validators/user";
@@ -125,9 +117,9 @@ useHead({
 });
 const currentUser = useCurrentUser();
 const router = useRouter();
-
+const toast = useToast();
 // 使用 vee-validate + zod 的 useForm
-const { handleSubmit, isSubmitting } = useForm<LoginFormType>({
+const { handleSubmit, isSubmitting, errors } = useForm<LoginFormType>({
   validationSchema: toTypedSchema(loginSchema),
   initialValues: {
     username: "fanfan",
@@ -146,7 +138,12 @@ const onFormSubmit = handleSubmit(async (values: LoginFormType) => {
 
     // 检查服务端返回的错误
     if (res.statusCode !== 200) {
-      alert(res.message);
+      toast.add({
+        icon: "i-heroicons-exclamation-circle",
+        title: "错误！",
+        description: res.message,
+        color: "red",
+      });
       return;
     }
 
@@ -156,9 +153,51 @@ const onFormSubmit = handleSubmit(async (values: LoginFormType) => {
     currentUser.value.email = values.email;
 
     await router.push("/");
-    alert(`登录成功！欢迎 ${values.username}`);
+    toast.add({
+      icon: "i-heroicons-check-badge",
+      title: "成功！",
+      description: `欢迎 ${values.username}`,
+      color: "primary",
+    });
   } catch (error: any) {
-    alert(error?.data?.message || error?.message || "登录失败，请重试");
+    toast.add({
+      icon: "i-heroicons-exclamation-circle",
+      title: "错误！",
+      description: error?.data?.message || error?.message || "登录失败，请重试",
+      color: "red",
+    });
   }
 });
+const loginFields: FieldConfig<LoginFormType>[] = [
+  {
+    name: "username",
+    label: "用户名",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请输入用户名",
+      icon: "i-heroicons-user",
+      type: "text",
+    },
+  },
+  {
+    name: "email",
+    label: "邮箱",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请输入邮箱",
+      icon: "i-heroicons-envelope",
+      type: "email",
+    },
+  },
+  {
+    name: "password",
+    label: "密码",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请输入密码",
+      icon: "i-heroicons-lock-closed",
+      type: "password",
+    },
+  },
+];
 </script>

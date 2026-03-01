@@ -41,6 +41,25 @@
       sort-mode="manual"
       class="rounded-lg border"
     >
+      <template #avatar-data="{ row }">
+        <UAvatar
+          :chip-color="row.disabled ? 'red' : 'primary'"
+          chip-text=""
+          chip-position="bottom-right"
+          size="sm"
+          :src="row.avatar"
+          class="w-8 h-8 rounded-full"
+          :alt="row.username"
+        />
+      </template>
+      <template #disabled-data="{ row }">
+        <UToggle
+          on-icon="i-heroicons-check-20-solid"
+          off-icon="i-heroicons-x-mark-20-solid"
+          :model-value="!row.disabled"
+          @update:model-value="toggleDisabled(row.disabled, row.id)"
+        />
+      </template>
     </UTable>
 
     <!-- 分页 -->
@@ -69,52 +88,18 @@
         <h3 class="text-lg font-bold text-center">创建新用户</h3>
       </template>
 
-      <form @submit="onSubmit" class="mb-8 space-y-6">
-        <!-- 用户名 -->
-        <GeneralValidateInput
-          name="username"
-          text="用户名"
-          placeholder="请输入用户名"
-          icon="heroicons:user"
-          type="text"
-        />
-
-        <!-- 邮箱 -->
-        <GeneralValidateInput
-          name="email"
-          text="邮箱"
-          placeholder="请输入邮箱"
-          icon="heroicons:envelope"
-          type="email"
-        />
-
-        <!-- 密码 -->
-        <GeneralValidateInput
-          name="password"
-          text="密码"
-          placeholder="请输入密码"
-          icon="heroicons:lock-closed"
-          type="password"
-        />
-
-        <!-- 确认密码 -->
-        <GeneralValidateInput
-          name="confirmPassword"
-          text="确认密码"
-          placeholder="请确认密码"
-          icon="heroicons:lock-closed"
-          type="password"
-        />
-
-        <!-- 角色 -->
-        <USelect
-          v-model="role"
-          :options="roleItems"
-          placeholder="请选择角色"
-          option-attribute="name"
-          select-class="appearance-none"
-          icon="heroicons:user-group"
-        />
+      <form @submit="onSubmit" class="mb-2 space-y-4">
+        <!-- 动态渲染表单字段 -->
+        <UFormGroup
+          v-for="field in addUserFields"
+          :key="field.name"
+          :label="field.label"
+          :name="field.name"
+        >
+          <div :class="field.wrapperClass">
+            <component :is="field.as" :name="field.name" v-bind="field.props" />
+          </div>
+        </UFormGroup>
 
         <button
           type="submit"
@@ -129,10 +114,6 @@
           {{ isSubmitting ? "注册中..." : "注册" }}
         </button>
       </form>
-
-      <template #footer>
-        <Placeholder class="h-8" />
-      </template>
     </UCard>
   </UModal>
 </template>
@@ -148,6 +129,11 @@ import {
   adminCreateUserSchema,
 } from "~/validators/user";
 import type { tableSortType } from "~/shared/types/background";
+import type { FieldConfig } from "~/shared/types/form";
+import GeneralValidateInput from "@/components/General/ValidateInput.vue";
+import { USelect } from "#components";
+import AvatarUpload from "@/components/General/AvatarUpload.vue";
+const toast = useToast();
 // 指定使用 admin 布局
 definePageMeta({
   layout: "admin",
@@ -169,22 +155,15 @@ const roleItems = [
 const isModalOpen = ref(false);
 
 // 使用 vee-validate + zod 的 useForm
-const { handleSubmit, isSubmitting, setFieldValue, values } =
-  useForm<AdminCreateUserFormType>({
-    validationSchema: toTypedSchema(adminCreateUserSchema),
-    initialValues: {
-      username: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-      role: "user",
-    },
-  });
-
-// role 与表单值双向绑定
-const role = computed({
-  get: () => values.role,
-  set: (val) => setFieldValue("role", val),
+const { handleSubmit, isSubmitting } = useForm<AdminCreateUserFormType>({
+  validationSchema: toTypedSchema(adminCreateUserSchema),
+  initialValues: {
+    username: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    role: "user",
+  },
 });
 
 // 搜索和分页状态
@@ -195,6 +174,72 @@ const tableSort = ref<tableSortType>({
   column: "createdAt",
   direction: "desc",
 });
+
+const addUserFields: FieldConfig<AdminCreateUserFormType>[] = [
+  {
+    name: "avatar",
+    label: "头像",
+    as: AvatarUpload,
+    wrapperClass: "flex justify-center items-center",
+    props: {
+      defaultValue:
+        "https://img1.baidu.com/it/u=105216936,2956740654&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",
+    },
+  },
+  {
+    name: "username",
+    label: "用户名",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请输入用户名",
+      icon: "heroicons:user",
+      type: "text",
+    },
+  },
+  {
+    name: "email",
+    label: "邮箱",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请输入邮箱",
+      icon: "heroicons:envelope",
+      type: "email",
+    },
+  },
+  {
+    name: "password",
+    label: "密码",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请输入密码",
+      icon: "heroicons:lock-closed",
+      type: "password",
+    },
+  },
+  {
+    name: "confirmPassword",
+    label: "确认密码",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请确认密码",
+      icon: "heroicons:lock-closed",
+      type: "password",
+    },
+  },
+  {
+    name: "role",
+    label: "角色",
+    as: USelect,
+    props: {
+      placeholder: "请选择角色",
+      icon: "heroicons:user-group",
+      optionAttribute: "name",
+      selectClass: "appearance-none text-gray-700",
+      options: roleItems,
+    },
+  },
+];
+
 // 获取用户列表
 const {
   data,
@@ -218,16 +263,21 @@ const onSubmit = handleSubmit(async (formValues) => {
       method: "POST",
       body: formValues,
     });
-    alert(res.message);
+    toast.add({
+      icon: "i-heroicons-check-badge",
+      title: "成功！",
+      description: res.message,
+      color: "primary",
+    });
     isModalOpen.value = false;
     await refreshUserList();
   } catch (error: any) {
     const errorMessage = error.data?.message || "注册失败，请稍后重试";
-    alert(errorMessage);
-    console.error("注册错误详情:", {
-      statusCode: error.status,
-      message: error.data?.message,
-      field: error.data?.field,
+    toast.add({
+      icon: "heroicons:exclamation-circle-20-solid",
+      title: "错误！",
+      description: errorMessage,
+      color: "red",
     });
   }
 });
@@ -245,10 +295,12 @@ const total = computed(() => data.value?.data?.total ?? 0);
 const columns = [
   { key: "id", label: "用户ID", sortable: true },
   { key: "username", label: "用户名" },
+  { key: "avatar", label: "头像" },
   { key: "email", label: "邮箱" },
   { key: "role", label: "角色" },
   { key: "createdAt", label: "创建时间", sortable: true },
   { key: "updatedAt", label: "更新时间", sortable: true },
+  { key: "disabled", label: "状态" },
 ];
 
 // 搜索功能
@@ -259,5 +311,34 @@ const handleSearch = () => {
 // 刷新功能
 const handleRefresh = async () => {
   await refreshUserList();
+};
+
+// 切换用户状态
+const toggleDisabled = async (disabled: boolean, id: number) => {
+  try {
+    const res = await $fetch(`/api/user/${id}`, {
+      method: "PATCH",
+      body: {
+        disabled: !disabled,
+      },
+    });
+
+    toast.add({
+      icon: "i-heroicons-check-badge",
+      title: "成功！",
+      description: res.message,
+      color: "primary",
+    });
+
+    await refreshUserList();
+  } catch (error: any) {
+    const errorMessage = error.data?.message || "状态更新失败，请稍后重试";
+    toast.add({
+      icon: "heroicons:exclamation-circle-20-solid",
+      title: "错误！",
+      description: errorMessage,
+      color: "red",
+    });
+  }
 };
 </script>
