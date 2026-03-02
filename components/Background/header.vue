@@ -13,11 +13,8 @@
     <div class="flex gap-4 items-center">
       <UDropdown :items="userMenuItems" :popper="{ placement: 'bottom-end' }">
         <UButton color="gray" variant="ghost" class="flex gap-2 items-center">
-          <UAvatar
-            src="https://ps.ssl.qhimg.com/t02d8464d5cc30b2bca.jpg?t=1769060129169"
-            size="md"
-          />
-          <span class="text-sm text-gray-700">viking@test.com</span>
+          <UAvatar :src="currentUser.avatar" size="md" />
+          <span class="text-sm text-gray-700">{{ currentUser.email }}</span>
           <UIcon
             name="i-heroicons-chevron-down"
             class="w-4 h-4 text-gray-500"
@@ -46,7 +43,7 @@ const userMenuItems = [
     },
   ],
 ];
-
+const currentUser = useCurrentUser();
 const logout = () => {
   const token = useCookie("token");
   token.value = null;

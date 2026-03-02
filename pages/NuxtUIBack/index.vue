@@ -20,7 +20,7 @@
           />
         </template>
       </UInput>
-      <UButton color="blue" @click="handleSearch">查询</UButton>
+      <!-- <UButton color="blue" @click="handleSearch">查询</UButton> -->
       <UButton icon="solar:refresh-bold" @click="handleRefresh" />
       <div class="flex-1"></div>
       <UButton
@@ -77,6 +77,8 @@
       />
     </div>
   </div>
+
+  <!-- 新建模态框 -->
   <UModal v-model="isModalOpen">
     <UCard
       :ui="{
@@ -95,6 +97,7 @@
           :key="field.name"
           :label="field.label"
           :name="field.name"
+          :error="errors[field.name]"
         >
           <div :class="field.wrapperClass">
             <component :is="field.as" :name="field.name" v-bind="field.props" />
@@ -133,6 +136,7 @@ import type { FieldConfig } from "~/shared/types/form";
 import GeneralValidateInput from "@/components/General/ValidateInput.vue";
 import { USelect } from "#components";
 import AvatarUpload from "@/components/General/AvatarUpload.vue";
+import { useDebounceFn, watchDebounced } from "@vueuse/core";
 const toast = useToast();
 // 指定使用 admin 布局
 definePageMeta({
@@ -155,16 +159,18 @@ const roleItems = [
 const isModalOpen = ref(false);
 
 // 使用 vee-validate + zod 的 useForm
-const { handleSubmit, isSubmitting } = useForm<AdminCreateUserFormType>({
-  validationSchema: toTypedSchema(adminCreateUserSchema),
-  initialValues: {
-    username: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-    role: "user",
-  },
-});
+const { handleSubmit, isSubmitting, errors, setFieldValue, values } =
+  useForm<AdminCreateUserFormType>({
+    validationSchema: toTypedSchema(adminCreateUserSchema),
+    initialValues: {
+      avatar: "",
+      username: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      role: "user",
+    },
+  });
 
 // 搜索和分页状态
 const searchQuery = ref("");
@@ -175,6 +181,49 @@ const tableSort = ref<tableSortType>({
   direction: "desc",
 });
 
+// 上传头像函数
+const uploadAvatar = async (file: File): Promise<string> => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  try {
+    const res = await $fetch<{
+      success: boolean;
+      url: string;
+      filename: string;
+    }>("/api/user/avatar", {
+      method: "POST",
+      body: formData,
+    });
+
+    if (!res.success || !res.url) {
+      throw new Error("上传失败，未返回有效的图片地址");
+    }
+
+    // 将头像 URL 设置到表单中
+    setFieldValue("avatar", res.url);
+
+    toast.add({
+      icon: "heroicons:check-circle-20-solid",
+      title: "成功！",
+      description: "头像上传成功",
+      color: "primary",
+    });
+
+    return res.url;
+  } catch (error: any) {
+    const errorMessage =
+      error.data?.message || error.message || "上传失败，请稍后重试";
+    toast.add({
+      icon: "heroicons:exclamation-circle-20-solid",
+      title: "错误！",
+      description: errorMessage,
+      color: "red",
+    });
+    throw error;
+  }
+};
+// 新增用户表单字段配置
 const addUserFields: FieldConfig<AdminCreateUserFormType>[] = [
   {
     name: "avatar",
@@ -182,8 +231,10 @@ const addUserFields: FieldConfig<AdminCreateUserFormType>[] = [
     as: AvatarUpload,
     wrapperClass: "flex justify-center items-center",
     props: {
+      modelValue: values.avatar,
       defaultValue:
         "https://img1.baidu.com/it/u=105216936,2956740654&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500",
+      uploadFn: uploadAvatar,
     },
   },
   {
@@ -240,6 +291,19 @@ const addUserFields: FieldConfig<AdminCreateUserFormType>[] = [
   },
 ];
 
+// 防抖后的搜索关键词
+const debouncedSearchQuery = ref("");
+
+// 使用 watchDebounced 监听 searchQuery，延迟更新 debouncedSearchQuery
+watchDebounced(
+  searchQuery,
+  (newVal) => {
+    debouncedSearchQuery.value = newVal;
+    currentPage.value = 1;
+  },
+  { debounce: 1000, maxWait: 2000 },
+);
+
 // 获取用户列表
 const {
   data,
@@ -250,11 +314,11 @@ const {
   query: computed(() => ({
     currentPage: currentPage.value,
     pageSize: pageSize.value,
-    username: searchQuery.value || undefined,
+    username: debouncedSearchQuery.value || undefined,
     orderBy: tableSort.value.column || undefined,
     order: tableSort.value.direction || undefined,
   })),
-  watch: [currentPage, pageSize, searchQuery],
+  watch: [currentPage, pageSize, debouncedSearchQuery],
 });
 
 const onSubmit = handleSubmit(async (formValues) => {
@@ -281,6 +345,7 @@ const onSubmit = handleSubmit(async (formValues) => {
     });
   }
 });
+
 const userList = computed(
   () =>
     data.value?.data?.userList?.map((item) => ({
@@ -302,11 +367,6 @@ const columns = [
   { key: "updatedAt", label: "更新时间", sortable: true },
   { key: "disabled", label: "状态" },
 ];
-
-// 搜索功能
-const handleSearch = () => {
-  currentPage.value = 1;
-};
 
 // 刷新功能
 const handleRefresh = async () => {

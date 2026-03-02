@@ -7,7 +7,7 @@ export default defineOptionalAuthHandler(
   async (event): Promise<apiResponseType<registerResponseType>> => {
     const body = await readBody(event);
     const res = await runValidate(registerSchema, event, 400, "注册失败", body);
-    const { username, password, email, role } = res.data;
+    const { username, password, email, role, avatar } = res.data;
     console.log(role);
 
     if (await prisma.user.findUnique({ where: { username } })) {
@@ -33,6 +33,7 @@ export default defineOptionalAuthHandler(
           password: encryptionPassword,
           email,
           role,
+          avatar,
         },
       });
       return {

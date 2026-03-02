@@ -36,6 +36,7 @@ export const registerSchema = z
       .regex(/[a-zA-Z]/, { message: "确认密码必须包含字母" }),
     email: z.email({ message: "请输入正确的邮箱格式" }),
     role: z.string().optional(),
+    avatar: z.string().optional(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "两次输入的密码不一致",

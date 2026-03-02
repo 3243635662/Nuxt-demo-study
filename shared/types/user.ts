@@ -7,6 +7,7 @@ export interface userProps {
   userId: number;
   username: string;
   email: string;
+  avatar: string;
   isLogin: boolean;
 }
 
@@ -35,4 +36,14 @@ export interface userListQueryType {
   username?: string;
   orderBy?: string;
   order: "asc" | "desc";
+}
+
+// 360图床上传响应类型
+export interface AvatarResponseType {
+  errno: number;
+  error: string;
+  data: {
+    url: string;
+    imgFile: string;
+  } | null;
 }

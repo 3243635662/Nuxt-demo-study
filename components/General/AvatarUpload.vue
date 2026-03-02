@@ -33,14 +33,14 @@
 </template>
 
 <script setup lang="ts">
-const toast = useToast();
 import type { AvatarSize } from "#ui/types";
+
 interface Props {
-  modelValue?: string;
+  modelValue?: string; // 当前头像 URL
   defaultValue?: string; // 默认头像 URL
   alt?: string;
   size?: AvatarSize;
-  uploadFn?: (file: File) => Promise<string>; // 上传函数
+  uploadFn?: (file: File) => Promise<string>; // 上传函数，返回图片 URL
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -52,57 +52,70 @@ defineOptions({
   inheritAttrs: false,
 });
 
-const emit = defineEmits<{
-  "update:modelValue": [url: string]; // url更新时触发
-  change: [file: File]; // 文件选择时触发
-  success: [url: string]; // 上传成功触发
-  error: [message: string]; // 上传失败触发
-}>();
-const uploadedUrl = ref("");
+const toast = useToast();
 const isUploading = ref(false);
 const tempUrl = ref("");
 const fileInput = useTemplateRef<HTMLInputElement>("fileInput");
+
+// 计算当前显示的头像 URL
 const currentUrl = computed(() => {
   return tempUrl.value || props.modelValue || props.defaultValue || "";
 });
+
 const handleClick = () => {
   if (isUploading.value) return;
   fileInput.value?.click();
 };
 
 const handleFileChange = async (event: Event) => {
-  isUploading.value = true;
   const target = event.target as HTMLInputElement;
   const file = target.files?.[0];
+
   if (!file) {
     toast.add({
       icon: "tdesign:image-error",
       title: "错误！",
-      description: "请重新选择",
+      description: "请选择图片文件",
       color: "red",
     });
-    isUploading.value = false;
     return;
   }
+
+  // 释放之前的临时 URL
+  if (tempUrl.value) {
+    URL.revokeObjectURL(tempUrl.value);
+  }
+
+  // 显示本地预览
   tempUrl.value = URL.createObjectURL(file);
-  emit("change", file);
+  isUploading.value = true;
+
   // 执行上传
   if (props.uploadFn) {
     try {
-      const url = await props.uploadFn(file);
-      uploadedUrl.value = url;
-      emit("update:modelValue", url);
+      await props.uploadFn(file);
     } catch (error: any) {
-      emit("error", error.message);
+      // 上传失败，恢复默认头像
+      tempUrl.value = "";
+      toast.add({
+        icon: "heroicons:exclamation-circle-20-solid",
+        title: "上传失败",
+        description: error.message || "头像上传失败，请重试",
+        color: "red",
+      });
     } finally {
       isUploading.value = false;
+      // 清空 input，允许重复选择同一文件
+      target.value = "";
     }
   } else {
-    emit("success", tempUrl.value);
     isUploading.value = false;
   }
 };
-onMounted(() => {
-  URL.revokeObjectURL(tempUrl.value);
+
+onUnmounted(() => {
+  if (tempUrl.value) {
+    URL.revokeObjectURL(tempUrl.value);
+  }
 });
 </script>
