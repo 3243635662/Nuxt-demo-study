@@ -33,64 +33,59 @@
       </div>
 
       <form @submit="onSubmit" class="mb-8 space-y-6">
-        <!-- 用户名 -->
-        <GeneralValidateInput
-          name="username"
-          text="用户名"
-          placeholder="请输入用户名"
-          icon="heroicons:user"
-          type="text"
-        />
-
-        <GeneralValidateInput
-          name="email"
-          text="邮箱"
-          placeholder="请输入邮箱"
-          icon="heroicons:envelope"
-          type="email"
-        />
-        <!-- 密码 -->
-        <GeneralValidateInput
-          name="password"
-          text="密码"
-          placeholder="请输入密码"
-          icon="heroicons:lock-closed"
-          type="password"
-        />
-        <!-- 确认密码 -->
-        <GeneralValidateInput
-          name="confirmPassword"
-          text="确认密码"
-          placeholder="请确认密码"
-          icon="heroicons:lock-closed"
-          type="password"
-        />
-
-        <button
-          type="submit"
-          :disabled="isSubmitting"
-          class="inline-flex gap-2 justify-center items-center px-6 py-3.5 w-full font-semibold text-white bg-gradient-to-r from-blue-500 to-violet-500 rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/30 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+        <!-- 动态渲染表单字段 -->
+        <UFormGroup
+          v-for="field in registerFields"
+          :key="field.name"
+          :label="field.label"
+          :name="field.name"
+          :error="errors[field.name]"
         >
-          <Icon
-            v-if="isSubmitting"
-            name="heroicons:arrow-path"
-            class="w-5 h-5 animate-spin"
-          />
-          {{ isSubmitting ? "注册中..." : "注册" }}
-        </button>
+          <component :is="field.as" :name="field.name" v-bind="field.props" />
+        </UFormGroup>
+
+        <GeneralLoadingButton
+          :is-loading="isSubmitting"
+          text="注册"
+          loading-text="注册中..."
+          color="blue"
+        />
       </form>
+
+      <div class="text-sm text-center text-slate-500">
+        已有账号？
+        <NuxtLink
+          to="/auth/login"
+          class="font-medium text-blue-500 transition-colors duration-200 hover:text-blue-600"
+        >
+          去登录
+        </NuxtLink>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { FieldConfig } from "~/shared/types/form";
+import GeneralValidateInput from "@/components/General/ValidateInput.vue";
 import { useForm } from "vee-validate";
 import { toTypedSchema } from "@vee-validate/zod";
 import { registerSchema, type RegisterFormType } from "@/validators/user";
 
+useHead({
+  title: "用户注册",
+  meta: [
+    {
+      name: "description",
+      content: "注册新用户账号",
+    },
+  ],
+});
+
 const toast = useToast();
 
-const { handleSubmit, isSubmitting } = useForm<RegisterFormType>({
+// 使用 vee-validate + zod 的 useForm
+const { handleSubmit, isSubmitting, errors } = useForm<RegisterFormType>({
   validationSchema: toTypedSchema(registerSchema),
   initialValues: {
     username: "",
@@ -100,22 +95,25 @@ const { handleSubmit, isSubmitting } = useForm<RegisterFormType>({
   },
 });
 
-const onSubmit = handleSubmit(async (values) => {
+// 表单提交处理
+const onSubmit = handleSubmit(async (values: RegisterFormType) => {
   try {
     const res = await $fetch("/api/user/register", {
       method: "POST",
       body: values,
     });
+
     toast.add({
       icon: "i-heroicons-check-badge",
       title: "成功！",
       description: res.message,
       color: "primary",
     });
-  } catch (error: any) {
-    // 1. 提取错误信息（Nuxt的$fetch会将服务端错误包装在error.data中）
-    const errorMessage = error.data?.message || "注册失败，请稍后重试";
 
+    // 注册成功后跳转到登录页
+    await navigateTo("/auth/login");
+  } catch (error: any) {
+    const errorMessage = error.data?.message || "注册失败，请稍后重试";
     toast.add({
       icon: "i-heroicons-exclamation-circle",
       title: "错误！",
@@ -124,4 +122,48 @@ const onSubmit = handleSubmit(async (values) => {
     });
   }
 });
+
+// 注册表单字段配置
+const registerFields: FieldConfig<RegisterFormType>[] = [
+  {
+    name: "username",
+    label: "用户名",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请输入用户名",
+      icon: "heroicons:user",
+      type: "text",
+    },
+  },
+  {
+    name: "email",
+    label: "邮箱",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请输入邮箱",
+      icon: "heroicons:envelope",
+      type: "email",
+    },
+  },
+  {
+    name: "password",
+    label: "密码",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请输入密码",
+      icon: "heroicons:lock-closed",
+      type: "password",
+    },
+  },
+  {
+    name: "confirmPassword",
+    label: "确认密码",
+    as: GeneralValidateInput,
+    props: {
+      placeholder: "请确认密码",
+      icon: "heroicons:lock-closed",
+      type: "password",
+    },
+  },
+];
 </script>
